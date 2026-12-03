@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">MINDVERSE</string>
+    <string name="app_name">MIND HACK</string>
     <string name="title_activity_main">MINDVERSE</string>
     <string name="package_name">com.yogesh.mindverse</string>
     <string name="custom_url_scheme">com.yogesh.mindverse</string>
