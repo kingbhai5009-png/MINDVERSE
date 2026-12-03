@@ -1,4 +1,4 @@
-package com.yogesh.mindverse;
+package com.yogesh.mindhack;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

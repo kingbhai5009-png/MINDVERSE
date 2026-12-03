@@ -8,7 +8,7 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.yogesh.mindverse"
+    namespace = "com.yogesh.mindhack"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "com.yogesh.mindhack"
