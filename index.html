@@ -1,64 +1,1495 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#061b55"><title>MINDVERSE • 67 Puzzle Options</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MINDVERSE</title>
 <style>
-:root{--cyan:#5cecff;--blue:#167dff;--glass:rgba(8,34,91,.48);--line:rgba(107,225,255,.62)}
-*{box-sizing:border-box}html{min-height:100%;background:#02091f}body{margin:0;min-height:100vh;color:#effaff;font-family:system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 50% 12%,rgba(0,116,255,.48),transparent 42%),radial-gradient(ellipse at 8% 55%,rgba(0,219,255,.22),transparent 35%),radial-gradient(ellipse at 92% 80%,rgba(54,43,255,.28),transparent 38%),linear-gradient(145deg,#02081f,#061d58 55%,#02091f);background-attachment:fixed;overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:-1;filter:blur(1px)}body:before{width:2px;height:100vh;left:18%;top:0;background:linear-gradient(transparent,#00eaff,transparent);box-shadow:0 0 28px 8px #087dff66}body:after{width:75vw;height:75vw;max-width:600px;max-height:600px;border:1px solid #20cfff35;border-radius:50%;right:-30vw;top:24vh;box-shadow:0 0 70px #087dff33,inset 0 0 60px #087dff22}
-header{position:sticky;top:0;z-index:10;padding:14px 14px 12px;background:rgba(2,12,42,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid #6cecff55}.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:clamp(24px,7vw,34px);font-weight:900;letter-spacing:1.5px;color:#72edff;text-shadow:0 0 18px #00aaff}.sub{font-size:11px;letter-spacing:2px;color:#b7dcff}.count{border:1px solid var(--line);background:#0b347c88;padding:8px 12px;border-radius:14px;box-shadow:inset 0 0 14px #5cecff22}.tools{display:flex;gap:9px;margin-top:12px}.tools input{min-width:0;flex:1;border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:white;background:#071d4caa;outline:none;font-size:15px}.tools input::placeholder{color:#b7d6ed}.tools button,.filter{border:1px solid var(--line);border-radius:12px;background:#0b347c88;color:white;padding:10px 13px}
-main{max-width:900px;margin:auto;padding:14px}.welcome{padding:15px;margin:2px 0 14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(130deg,#0c4d9a66,#081a45aa);backdrop-filter:blur(16px);box-shadow:0 8px 30px #00174477,inset 0 0 18px #60dfff15}.welcome strong{color:#75eaff}.filters{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter{white-space:nowrap;font-size:12px}.filter.active{background:linear-gradient(120deg,#087cff,#663dff);box-shadow:0 0 18px #268dff88}.section-title{display:flex;justify-content:space-between;align-items:center;margin:7px 2px 10px;color:#bfeaff;font-size:13px;letter-spacing:1px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:82px;display:flex;align-items:center;gap:10px;text-align:left;padding:12px 10px;border:1px solid var(--line);border-radius:16px;color:#f3fbff;background:linear-gradient(135deg,rgba(20,83,159,.54),rgba(8,19,57,.68));backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);box-shadow:inset 0 1px 0 #ffffff20,0 6px 18px #00133c66;transition:transform .12s,border-color .12s}.tile:active{transform:scale(.96);border-color:#fff;box-shadow:0 0 22px #32d9ff88}.num{flex:0 0 25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#1c8bff44;border:1px solid #6cecff88;color:#8ceeff;font-size:11px}.ico{font-size:21px;line-height:1}.tile span:last-child{font-size:12px;font-weight:750;line-height:1.25}.empty{display:none;text-align:center;padding:30px;color:#c7e7ff}.footer{text-align:center;color:#9bc9f3;font-size:12px;padding:24px 8px 32px}.footer b{color:#72edff}
-.overlay{position:fixed;inset:0;z-index:30;display:none;overflow:auto;padding:18px;background:rgba(1,7,25,.76);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.overlay.show{display:flex;align-items:center;justify-content:center}.page{width:min(100%,520px);max-height:90vh;overflow:auto;border:1px solid #7cecffaa;border-radius:24px;padding:20px;background:linear-gradient(145deg,rgba(13,63,126,.88),rgba(5,15,49,.94));box-shadow:0 0 40px #087dff55,inset 0 1px 0 #ffffff33}.page-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.page h2{margin:5px 0;color:#7cecff}.close{border:1px solid #8cecff;border-radius:12px;background:#08285f;color:white;padding:9px 13px}.page p{color:#d5edff}.gamearea{margin-top:16px;padding:16px;border:1px solid #6cecff66;border-radius:17px;background:#03163dbb;text-align:center}.question{font-size:27px;font-weight:850;margin:16px 0}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.answer,.action{padding:13px;border:1px solid #71eaff88;border-radius:12px;background:linear-gradient(120deg,#075ab0,#3035a2);color:white;font-weight:750}.answer:active,.action:active{filter:brightness(1.3)}.status{min-height:26px;color:#9df3ff!important;font-weight:700}.mini-input{width:100%;padding:12px;border:1px solid #70eaff88;border-radius:12px;background:#06183d;color:white;margin:8px 0}.muted{font-size:12px;color:#a9cbe9!important}.page-list{display:grid;gap:8px;margin-top:12px}.page-list div{padding:12px;border:1px solid #6cecff55;border-radius:12px;background:#0b2a60aa}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:90px}.headrow,.tools{max-width:900px;margin-left:auto;margin-right:auto}header{padding-left:max(14px,calc((100vw - 900px)/2));padding-right:max(14px,calc((100vw - 900px)/2))}}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#050817;color:white;font-family:Arial;touch-action:none}
+#game{position:fixed;inset:0}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:5;pointer-events:none}
+.panel{background:#101b35dd;border:1px solid #39c8ff;border-radius:12px;padding:12px}
+#logo{font-size:20px;color:#50dfff;font-weight:bold}
+#message{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#101b35dd;padding:10px;border-radius:10px;z-index:5;font-size:12px}
+#controls{position:fixed;bottom:25px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 25px;z-index:6;pointer-events:none}
+#joy{width:120px;height:120px;border-radius:50%;background:#48baff22;border:2px solid #57d6ff;position:relative;pointer-events:auto}
+#stick{width:46px;height:46px;border-radius:50%;background:#46caff;position:absolute;left:35px;top:35px}
+#jump{width:75px;height:75px;border-radius:50%;background:#743dff;color:white;border:2px solid #b69aff;pointer-events:auto}
+#start{position:fixed;inset:0;background:#050817ee;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:20;text-align:center}
+#start h1{font-size:38px;color:#55dfff}
+#play{background:linear-gradient(90deg,#087cff,#8b43ff);color:white;border:0;border-radius:14px;padding:15px 40px;font-size:18px}
 </style>
-
-
-<style id="MINDVERSE_NEON_BACKGROUND">
-html, body {
-  margin: 0;
-  min-height: 100%;
-  background-color: #02091f !important;
-}
-body {
-  min-height: 100vh;
-  color: #effaff;
-  background-image:
-    linear-gradient(rgba(0,0,20,.08), rgba(0,0,20,.08)),
-    url("assets/yogesh-background.png") !important;
-  background-position: center top !important;
-  background-size: 100% auto !important;
-  background-repeat: no-repeat !important;
-  background-attachment: scroll !important;
-  background-color: #02091f !important;
-}
-</style>
-
-
 </head>
 <body>
-<header><div class="headrow"><div><div class="brand">MINDVERSE</div><div class="sub">PUZZLE • THINK • SOLVE</div></div><div class="count">✦ <b id="total">67</b> OPTIONS</div></div><div class="tools"><input id="search" placeholder="Search 67 options…" autocomplete="off"><button id="soundToggle" aria-label="Toggle sound">🔊</button></div></header>
-<main><div class="welcome"><strong>WELCOME TO MINDVERSE</strong><br><span class="muted">Choose any glass tile to open its own page. Think deep. Play smart.</span></div><nav class="filters" id="filters"></nav><div class="section-title"><b>ALL PUZZLE OPTIONS</b><span id="shown">67 / 67</span></div><section class="grid" id="grid"></section><div class="empty" id="empty">No matching option found.</div><div class="footer">Think Deep… Play Smart…<br><b>Made by Yogesh</b> · MINDVERSE</div></main>
-<div class="overlay" id="overlay"><section class="page"><div class="page-top"><div><div class="sub" id="pageNumber">OPTION 01</div><h2 id="pageTitle">Puzzle</h2></div><button class="close" id="close">✕ CLOSE</button></div><p id="pageDesc">Welcome</p><div class="gamearea" id="gamearea"></div></section></div>
-<script>
-const items=[
-['Player Profile','👤','Player & Profile'],['Avatar Customization','🎭','Player & Profile'],['Character Selection','🧑‍🚀','Player & Profile'],['Character Outfit','🧥','Player & Profile'],['Player Name','✍️','Player & Profile'],['Player Level','🏅','Player & Profile'],['XP Progress','📈','Player & Profile'],['Player Statistics','📊','Player & Profile'],['Achievements','🏆','Player & Profile'],['Badges','🎖️','Player & Profile'],
-['Main World','🌐','Game World'],['Memory World','🧠','Game World'],['Logic World','🔷','Game World'],['Puzzle World','🧩','Game World'],['Math World','➗','Game World'],['Speed World','⚡','Game World'],['Adventure World','🗺️','Game World'],['Secret World','🔐','Game World'],['Training World','🎯','Game World'],['Challenge World','🚀','Game World'],
-['Memory Challenge','🧠','Brain Challenges'],['Logic Challenge','💡','Brain Challenges'],['Math Challenge','➗','Brain Challenges'],['Focus Challenge','🔍','Brain Challenges'],['Pattern Challenge','🧩','Brain Challenges'],['Speed Challenge','⚡','Brain Challenges'],['IQ Challenge','🧠','Brain Challenges'],['Observation Challenge','👁️','Brain Challenges'],['Puzzle Challenge','🧩','Brain Challenges'],['Daily Challenge','📅','Brain Challenges'],
-['Coins','🪙','Rewards'],['Gems','💎','Rewards'],['XP Rewards','✨','Rewards'],['Daily Login Reward','🎁','Rewards'],['Spin Wheel','🎡','Rewards'],['Treasure Chest','🧰','Rewards'],['Reward Shop','🛍️','Rewards'],['Achievement Rewards','🏆','Rewards'],['Daily Missions','📜','Rewards'],['Weekly Missions','🗓️','Rewards'],
-['Level Selection','🗂️','Gameplay'],['Difficulty Selection','🎚️','Gameplay'],['Easy Mode','🟢','Gameplay'],['Medium Mode','🟡','Gameplay'],['Hard Mode','🔴','Gameplay'],['Expert Mode','🔥','Gameplay'],['Time Trial','⏱️','Gameplay'],['Survival Mode','🛡️','Gameplay'],['Practice Mode','📘','Gameplay'],['Endless Mode','♾️','Gameplay'],
-['Leaderboard','🏆','Social & Competition'],['Friends','👥','Social & Competition'],['Multiplayer','🎮','Social & Competition'],['Online Battle','⚔️','Social & Competition'],['Tournament','🥇','Social & Competition'],['Global Ranking','🌍','Social & Competition'],['Team Challenge','🤝','Social & Competition'],['Player Comparison','📊','Social & Competition'],
-['Settings','⚙️','Settings & Extra'],['Graphics Settings','🖥️','Settings & Extra'],['Sound Settings','🔊','Settings & Extra'],['Music Settings','🎵','Settings & Extra'],['Language Selection','🌐','Settings & Extra'],['Controls Settings','🎛️','Settings & Extra'],['Help & Tutorial','❔','Settings & Extra'],['Game Statistics','📈','Settings & Extra'],['About MINDVERSE','ℹ️','Settings & Extra']
+<div id="game"></div>
+<div id="hud">
+ <div class="panel"><div id="logo">MINDVERSE</div>BRAIN WORLD • LEVEL 01</div>
+ <div class="panel">⭐ <span id="score">0</span></div>
+</div>
+<div id="message">दिमाग की दुनिया में आपका स्वागत है</div>
+<div id="controls">
+ <div id="joy"><div id="stick"></div></div>
+ <button id="jump">JUMP</button>
+</div>
+<div id="start">
+ <h1>MINDVERSE</h1>
+ <p>दिमाग की रहस्यमयी दुनिया में आपका स्वागत है।</p>
+ <button id="play">START GAME</button>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050817);
+scene.fog=new THREE.Fog(0x050817,35,110);
+
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.1,200);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+document.getElementById('game').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0x8ccaff,0x17102e,2));
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(10,20,10);
+scene.add(light);
+
+const ground=new THREE.Mesh(
+ new THREE.PlaneGeometry(180,180),
+ new THREE.MeshStandardMaterial({color:0x101a32})
+);
+ground.rotation.x=-Math.PI/2;
+scene.add(ground);
+
+const grid=new THREE.GridHelper(180,90,0x167bff,0x17345c);
+grid.position.y=.02;
+scene.add(grid);
+
+const platform=new THREE.Mesh(
+ new THREE.CylinderGeometry(7,8,1,48),
+ new THREE.MeshStandardMaterial({color:0x182b52,emissive:0x071d55})
+);
+platform.position.y=.5;
+scene.add(platform);
+
+const brain=new THREE.Group();
+brain.position.y=4;
+scene.add(brain);
+
+const core=new THREE.Mesh(
+ new THREE.IcosahedronGeometry(1.7,3),
+ new THREE.MeshStandardMaterial({color:0x8a5cff,emissive:0x541aff,emissiveIntensity:1.5})
+);
+brain.add(core);
+
+const wire=new THREE.Mesh(
+ new THREE.IcosahedronGeometry(1.85,2),
+ new THREE.MeshBasicMaterial({color:0x51dfff,wireframe:true})
+);
+brain.add(wire);
+
+const glow=new THREE.PointLight(0x7744ff,35,25);
+brain.add(glow);
+
+for(let i=0;i<3;i++){
+ const ring=new THREE.Mesh(
+  new THREE.TorusGeometry(8+i*1.2,.045,8,100),
+  new THREE.MeshBasicMaterial({color:i===1?0xa34bff:0x21caff})
+ );
+ ring.rotation.x=Math.PI/2;
+ ring.position.y=.15+i*.08;
+ scene.add(ring);
+}
+
+const particles=new THREE.BufferGeometry();
+const positions=new Float32Array(1200);
+for(let i=0;i<400;i++){
+ positions[i*3]=(Math.random()-.5)*90;
+ positions[i*3+1]=Math.random()*30;
+ positions[i*3+2]=(Math.random()-.5)*90;
+}
+particles.setAttribute('position',new THREE.BufferAttribute(positions,3));
+scene.add(new THREE.Points(particles,new THREE.PointsMaterial({color:0x50cfff,size:.12})));
+
+for(let i=0;i<16;i++){
+ const a=i/16*Math.PI*2;
+ const obj=new THREE.Mesh(
+  new THREE.OctahedronGeometry(.65),
+  new THREE.MeshStandardMaterial({color:i%2?0x287dff:0x9c45ff,emissive:0x241077})
+ );
+ obj.position.set(Math.cos(a)*14,3,Math.sin(a)*14);
+ scene.add(obj);
+}
+
+const player=new THREE.Group();
+const body=new THREE.Mesh(
+ new THREE.CapsuleGeometry(.48,.9,4,8),
+ new THREE.MeshStandardMaterial({color:0x22bfff})
+);
+body.position.y=1.15;
+player.add(body);
+
+const head=new THREE.Mesh(
+ new THREE.SphereGeometry(.38,24,24),
+ new THREE.MeshStandardMaterial({color:0xffd3a1})
+);
+head.position.y=2.05;
+player.add(head);
+player.position.set(0,0,9);
+scene.add(player);
+
+let yaw=0,pitch=.18,started=false;
+let joyX=0,joyY=0,joyActive=false;
+let jumping=false,verticalSpeed=0;
+
+function updateCamera(){
+ const target=new THREE.Vector3(player.position.x,player.position.y+1.5,player.position.z);
+ camera.position.set(
+ target.x+Math.sin(yaw)*7*Math.cos(pitch),
+ target.y+Math.sin(pitch)*7+1.2,
+ target.z+Math.cos(yaw)*7*Math.cos(pitch)
+ );
+ camera.lookAt(target);
+}
+updateCamera();
+
+const joy=document.getElementById('joy');
+const stick=document.getElementById('stick');
+
+function moveStick(e){
+ const r=joy.getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2);
+ let dy=e.clientY-(r.top+r.height/2);
+ const len=Math.hypot(dx,dy);
+ if(len>40){dx=dx/len*40;dy=dy/len*40;}
+ joyX=dx/40;joyY=dy/40;
+ stick.style.transform=`translate(${dx}px,${dy}px)`;
+}
+joy.addEventListener('pointerdown',e=>{
+ joyActive=true;joy.setPointerCapture(e.pointerId);moveStick(e);
+});
+joy.addEventListener('pointermove',e=>{if(joyActive)moveStick(e)});
+function releaseJoy(){
+ joyActive=false;joyX=0;joyY=0;stick.style.transform='translate(0,0)';
+}
+joy.addEventListener('pointerup',releaseJoy);
+joy.addEventListener('pointercancel',releaseJoy);
+
+let lookPointer=null,lastX=0,lastY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{
+ if(!started||e.clientX<innerWidth*.35)return;
+ lookPointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;
+ renderer.domElement.setPointerCapture(e.pointerId);
+});
+renderer.domElement.addEventListener('pointermove',e=>{
+ if(lookPointer!==e.pointerId)return;
+ yaw-=(e.clientX-lastX)*.006;
+ pitch+=(e.clientY-lastY)*.004;
+ pitch=THREE.MathUtils.clamp(pitch,-.2,.8);
+ lastX=e.clientX;lastY=e.clientY;
+});
+renderer.domElement.addEventListener('pointerup',()=>lookPointer=null);
+renderer.domElement.addEventListener('pointercancel',()=>lookPointer=null);
+
+document.getElementById('jump').addEventListener('pointerdown',()=>{
+ if(started&&!jumping){jumping=true;verticalSpeed=7;}
+});
+
+document.getElementById('play').addEventListener('click',()=>{
+ started=true;
+ document.getElementById('start').style.display='none';
+ document.getElementById('message').textContent='Joystick से चलो और स्क्रीन घुमाकर देखो';
+});
+
+
+// MINDVERSE_PHASE2_DOOR
+const door = new THREE.Group();
+door.position.set(-1.8,0,-8);
+scene.add(door);
+
+const frameMaterial = new THREE.MeshStandardMaterial({
+ color:0x173d75,metalness:0.7,roughness:0.25,
+ emissive:0x082b66
+});
+
+for(const x of [0,3.6]){
+ const pillar = new THREE.Mesh(
+  new THREE.BoxGeometry(.4,5,.7),frameMaterial
+ );
+ pillar.position.set(x,2.5,0);
+ door.add(pillar);
+}
+
+const topFrame = new THREE.Mesh(
+ new THREE.BoxGeometry(4,0.4,.7),frameMaterial
+);
+topFrame.position.set(1.8,5,0);
+door.add(topFrame);
+
+const doorLeaf = new THREE.Group();
+door.add(doorLeaf);
+
+const doorPanel = new THREE.Mesh(
+ new THREE.BoxGeometry(3.15,4.5,.35),
+ new THREE.MeshStandardMaterial({
+  color:0x182e59,metalness:.7,roughness:.25,
+  emissive:0x102d77
+ })
+);
+doorPanel.position.set(1.58,2.25,0);
+doorLeaf.add(doorPanel);
+
+const doorSymbol = new THREE.Mesh(
+ new THREE.TorusGeometry(.65,.07,12,48),
+ new THREE.MeshBasicMaterial({color:0x39dfff})
+);
+doorSymbol.position.set(1.58,2.4,.22);
+doorLeaf.add(doorSymbol);
+
+const doorLight = new THREE.PointLight(0x168cff,12,12);
+doorLight.position.set(1.8,3,2);
+door.add(doorLight);
+
+const openButton = document.createElement('button');
+openButton.textContent = 'OPEN DOOR';
+openButton.style.cssText =
+ 'display:none;position:fixed;bottom:125px;right:25px;z-index:15;' +
+ 'padding:16px 22px;border-radius:14px;border:2px solid #63dcff;' +
+ 'background:#153d9bee;color:white;font-size:16px;font-weight:bold;';
+document.body.appendChild(openButton);
+
+let doorOpened = false;
+let doorTarget = 0;
+
+openButton.addEventListener('click',()=>{
+ if(!started || doorOpened)return;
+ doorOpened=true;
+ doorTarget=-1.5;
+ document.getElementById('message').textContent =
+  'दरवाजा खुल गया! अगला मिशन जल्द शुरू होगा।';
+ openButton.style.display='none';
+ setTimeout(startMemoryPuzzle,1200);
+});
+
+function updateDoor(){
+ const distance = Math.hypot(
+  player.position.x-0,
+  player.position.z-(-8)
+ );
+ openButton.style.display =
+  started && distance<6 && !doorOpened ? 'block':'none';
+
+ doorLeaf.rotation.y +=
+  (doorTarget-doorLeaf.rotation.y)*0.06;
+}
+
+
+// MINDVERSE_MEMORY_PUZZLE
+let memoryLevel = 1;
+let memorySequence = [];
+let memoryInput = [];
+let memoryPlaying = false;
+let memoryScore = 0;
+
+const memoryBox = document.createElement('div');
+memoryBox.id = 'memoryBox';
+memoryBox.style.cssText =
+ 'display:none;position:fixed;inset:0;z-index:30;' +
+ 'background:#050817f5;color:white;flex-direction:column;' +
+ 'justify-content:center;align-items:center;padding:20px;' +
+ 'text-align:center;font-family:Arial;';
+
+memoryBox.innerHTML = `
+ <h2 style="color:#55dfff;font-size:27px">BRAIN CHALLENGE</h2>
+ <p id="memoryInfo">रंगों का क्रम याद करो</p>
+ <h3 id="memoryLevel">LEVEL 1</h3>
+ <div id="memoryPads" style="
+ display:grid;grid-template-columns:repeat(2,100px);
+ gap:16px;margin:22px">
+ </div>
+ <p id="memoryStatus">ध्यान से देखो!</p>
+ <button id="memoryNext" style="
+ display:none;padding:14px 28px;border:0;border-radius:12px;
+ background:#168cff;color:white;font-weight:bold;font-size:16px">
+ NEXT LEVEL
+ </button>
+`;
+
+document.body.appendChild(memoryBox);
+
+const memoryColors = [
+ {name:'BLUE',color:'#168cff'},
+ {name:'GREEN',color:'#16c784'},
+ {name:'RED',color:'#ff4545'},
+ {name:'YELLOW',color:'#ffcc33'}
 ];
-const cats=['All','Player & Profile','Game World','Brain Challenges','Rewards','Gameplay','Social & Competition','Settings & Extra'];
-let active='All',soundOn=true,round=0,score=0;
-const $=id=>document.getElementById(id);
-function beep(freq=620,duration=.07){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.045,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration);o.onended=()=>c.close()}catch(e){}}
-function drawFilters(){ $('filters').innerHTML='';cats.forEach(c=>{const b=document.createElement('button');b.className='filter'+(active===c?' active':'');b.textContent=c;b.onclick=()=>{beep();active=c;drawFilters();drawGrid()};$('filters').appendChild(b)}) }
-function drawGrid(){const q=$('search').value.trim().toLowerCase();const list=items.map((x,i)=>({...{name:x[0],icon:x[1],cat:x[2]},i})).filter(x=>(active==='All'||x.cat===active)&&(!q||(x.name+' '+x.cat).toLowerCase().includes(q)));$('grid').innerHTML='';list.forEach(x=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="num">${String(x.i+1).padStart(2,'0')}</span><span class="ico">${x.icon}</span><span>${x.name}</span>`;b.onclick=()=>{beep(780);openPage(x.i)};$('grid').appendChild(b)});$('shown').textContent=list.length+' / 67';$('empty').style.display=list.length?'none':'block'}
-function openPage(i){const x=items[i];$('pageNumber').textContent='OPTION '+String(i+1).padStart(2,'0')+' / 67';$('pageTitle').textContent=x[1]+' '+x[0];$('pageDesc').textContent='Welcome to '+x[0]+'. This is your separate MINDVERSE page.';$('overlay').classList.add('show');buildPage(i)}
-function buildPage(i){const name=items[i][0],area=$('gamearea');area.innerHTML='';if(i>=20&&i<=29||[11,12,13,14,15,16,18,19,40,42,43,44,45,46,47,48,49].includes(i)){startPuzzle(name,area);return}if(i===4||i===0){const label=document.createElement('label');label.textContent=i===4?'Enter player name':'Player name';const input=document.createElement('input');input.className='mini-input';input.placeholder='Your name';const save=document.createElement('button');save.className='action';save.textContent='SAVE';const msg=document.createElement('p');msg.className='status';save.onclick=()=>{localStorage.setItem('mv-player-name',input.value.trim());msg.textContent='Saved on this device.';beep(880)};input.value=localStorage.getItem('mv-player-name')||'';area.append(label,input,save,msg);return}if(i===59||i===60||i===61||i===62||i===63||i===64){const opts=i===63?['English','हिन्दी']:i===61?['Sound On','Sound Off']:i===62?['Music On','Music Off']:i===60?['Low','Medium','High']:['Default','Comfort'];opts.forEach(v=>{const b=document.createElement('button');b.className='action';b.style.margin='5px';b.textContent=v;b.onclick=()=>{beep();if(i===61){soundOn=v==='Sound On';$('soundToggle').textContent=soundOn?'🔊':'🔇'}area.querySelector('.status').textContent=v+' selected'};area.appendChild(b)});const p=document.createElement('p');p.className='status';area.appendChild(p);return}const p=document.createElement('p');p.textContent=descriptionFor(name);area.appendChild(p);const status=document.createElement('p');status.className='status';status.textContent='This section is ready for its feature module.';area.appendChild(status);const b=document.createElement('button');b.className='action';b.textContent='BACK TO OPTIONS';b.onclick=()=>{$('overlay').classList.remove('show');beep()};area.appendChild(b)}
-function descriptionFor(n){const map={'Leaderboard':'Your local leaderboard screen. Online rankings require a server.','Friends':'Friend features can be connected when an online account system is added.','Multiplayer':'Multiplayer requires a real-time game server and player accounts.','Online Battle':'Battle lobby preview. Online battles need a backend.','Tournament':'Tournament hub preview.','Global Ranking':'Global rankings require online player data.','About MINDVERSE':'MINDVERSE is a puzzle and brain-training game. Made by Yogesh.'};return map[n]||'Explore '+n+' in the MINDVERSE puzzle universe.'}
-function startPuzzle(name,area){round=0;score=0;const title=document.createElement('div');title.className='sub';const q=document.createElement('div');q.className='question';const ans=document.createElement('div');ans.className='answers';const status=document.createElement('p');status.className='status';area.append(title,q,ans,status);function next(){title.textContent='ROUND '+(round+1)+' • SCORE '+score;status.textContent='Choose the correct answer';ans.innerHTML='';let a,b,correct,question;if(/Math|Calculation|Number|Equation/i.test(name)){a=3+Math.floor(Math.random()*15);b=2+Math.floor(Math.random()*12);correct=a+b;question=`${a} + ${b} = ?`}else if(/Memory/i.test(name)){const seq=Array.from({length:4+Math.min(round,3)},()=>Math.floor(Math.random()*9)+1);question='Remember: '+seq.join('  •  ');correct=seq.reduce((s,v)=>s+v,0);status.textContent='Remember the numbers, then choose their total.'}else if(/Pattern|Logic|Puzzle|IQ|Challenge|World|Mode|Level/i.test(name)){a=2+round;b= a*2;correct=b*2;question=`${a}, ${b}, ${correct/2===a?b: b*2}, ?`;correct=b*2}else{a=Math.floor(Math.random()*8)+2;correct=a;question='How many sides does a square have?';correct=4}q.textContent=question;let choices=new Set([correct]);while(choices.size<4){choices.add(correct+Math.floor(Math.random()*9)-4)}[...choices].sort(()=>Math.random()-.5).forEach(v=>{const btn=document.createElement('button');btn.className='answer';btn.textContent=v;btn.onclick=()=>{[...ans.children].forEach(x=>x.disabled=true);if(v===correct){score+=100;status.textContent='Correct! +100 points';beep(900)}else{status.textContent='Correct answer: '+correct;beep(240)}const nextBtn=document.createElement('button');nextBtn.className='action';nextBtn.textContent=round>=4?'FINISH':'NEXT';nextBtn.style.marginTop='12px';nextBtn.onclick=()=>{round++;if(round>=5){q.textContent='CHALLENGE COMPLETE';title.textContent='FINAL SCORE '+score;ans.innerHTML='';status.textContent='Well played!';const again=document.createElement('button');again.className='action';again.textContent='PLAY AGAIN';again.onclick=()=>{round=0;score=0;next()};area.appendChild(again)}else next()};area.appendChild(nextBtn)};ans.appendChild(btn)})}next()}
-$('search').addEventListener('input',drawGrid);$('close').onclick=()=>{$('overlay').classList.remove('show');beep(400)};$('overlay').addEventListener('click',e=>{if(e.target===$('overlay')){$('overlay').classList.remove('show')}});$('soundToggle').onclick=()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';if(soundOn)beep()};drawFilters();drawGrid();
-</script></body></html>
+
+const memoryPads = document.getElementById('memoryPads');
+
+memoryColors.forEach((c,i)=>{
+ const b=document.createElement('button');
+ b.textContent=c.name;
+ b.dataset.index=i;
+ b.style.cssText=
+  'width:100px;height:100px;border-radius:20px;' +
+  'border:3px solid white;color:white;font-weight:bold;' +
+  'font-size:14px;background:'+c.color+';opacity:.85;';
+ b.addEventListener('click',()=>memoryPress(i,b));
+ memoryPads.appendChild(b);
+});
+
+function memoryWait(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function memoryShowSequence(){
+ memoryPlaying=true;
+ memoryInput=[];
+ document.getElementById('memoryStatus').textContent='क्रम याद करो...';
+
+ const buttons=[...memoryPads.children];
+
+ await memoryWait(600);
+
+ for(const index of memorySequence){
+  buttons[index].style.opacity='1';
+  buttons[index].style.transform='scale(1.12)';
+  await memoryWait(650);
+  buttons[index].style.opacity='.85';
+  buttons[index].style.transform='scale(1)';
+  await memoryWait(300);
+ }
+
+ memoryPlaying=false;
+ document.getElementById('memoryStatus').textContent='अब वही क्रम दबाओ!';
+}
+
+function memoryNewRound(){
+ memorySequence=[];
+ memoryInput=[];
+ document.getElementById('memoryNext').style.display='none';
+ document.getElementById('memoryLevel').textContent='LEVEL '+memoryLevel;
+ document.getElementById('memoryInfo').textContent=
+  'याद रखो: '+memoryLevel+' का चैलेंज';
+ for(let i=0;i<memoryLevel+2;i++){
+  memorySequence.push(Math.floor(Math.random()*4));
+ }
+ memoryShowSequence();
+}
+
+function memoryPress(index,button){
+ if(memoryPlaying || memoryBox.style.display==='none')return;
+
+ button.style.transform='scale(1.1)';
+ setTimeout(()=>button.style.transform='scale(1)',150);
+
+ const position=memoryInput.length;
+
+ if(memorySequence[position]!==index){
+  document.getElementById('memoryStatus').textContent=
+   'गलत क्रम! फिर से कोशिश करो।';
+  memoryPlaying=true;
+  setTimeout(memoryShowSequence,700);
+  return;
+ }
+
+ memoryInput.push(index);
+
+ if(memoryInput.length===memorySequence.length){
+  memoryScore+=100;
+  document.getElementById('score').textContent=memoryScore;
+  document.getElementById('memoryStatus').textContent=
+   'शाबाश! सही जवाब! +100 अंक';
+  document.getElementById('memoryNext').style.display='block';
+  memoryPlaying=true;
+ }
+}
+
+document.getElementById('memoryNext').addEventListener('click',()=>{
+ memoryLevel++;
+ memoryNewRound();
+});
+
+function startMemoryPuzzle(){
+ memoryBox.style.display='flex';
+ memoryLevel=1;
+ document.getElementById('message').textContent=
+  'पहला Brain Challenge शुरू!';
+ memoryNewRound();
+}
+
+
+
+// MINDVERSE_LOGIC_MASTER
+function logicMakeQuestion(level){
+ const n=Math.floor(Math.random()*9)+2;
+ const type=Math.floor(Math.random()*4);
+ let q,answer,why;
+
+ if(type===0){
+  const step=level+Math.floor(Math.random()*5)+2;
+  q=n+", "+(n+step)+", "+(n+2*step)+", "+(n+3*step)+", ?";
+  answer=n+4*step;
+  why="हर बार "+step+" जुड़ रहा है।";
+ }else if(type===1){
+  const m=Math.min(5,2+Math.floor(level/3));
+  q=n+", "+(n*m)+", "+(n*m*m)+", ?";
+  answer=n*m*m*m;
+  why="हर बार "+m+" से गुणा हो रहा है।";
+ }else if(type===2){
+  const d=level+1;
+  q=n+", "+(n+d)+", "+(n+2*d+1)+", ?";
+  answer=n+3*d+3;
+  why="बढ़ते हुए अंतर जुड़ रहे हैं।";
+ }else{
+  const d=level+2;
+  q=(n+3*d)+", "+(n+2*d)+", "+(n+d)+", ?";
+  answer=n;
+  why="हर बार "+d+" घट रहा है।";
+ }
+
+ const a=new Set([answer]);
+ while(a.size<4){
+  const v=answer+Math.floor(Math.random()*21)-10;
+  if(v>=0 && v!==answer)a.add(v);
+ }
+ const options=[...a];
+ for(let i=options.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [options[i],options[j]]=[options[j],options[i]];
+ }
+ return {q,a:options,correct:options.indexOf(answer),why};
+}
+
+let logicQuestions=[];
+let logicIndex=0;
+let logicPoints=0;
+let logicAnswered=false;
+
+const logicLaunch=document.createElement('button');
+logicLaunch.textContent='🧠 LOGIC MASTER';
+logicLaunch.style.cssText='position:fixed;top:155px;right:15px;z-index:12;padding:12px;border:1px solid #55dfff;border-radius:12px;background:#112e65;color:white;font-weight:bold;';
+document.body.appendChild(logicLaunch);
+
+const logicBox=document.createElement('div');
+logicBox.style.cssText='display:none;position:fixed;inset:0;z-index:35;background:#050817f5;color:white;flex-direction:column;justify-content:center;align-items:center;padding:20px;text-align:center;font-family:Arial;';
+logicBox.innerHTML=`
+<h1 style="color:#55dfff">LOGIC MASTER</h1>
+<p id="logicLevel">LEVEL 1</p>
+<h2 id="logicQuestion" style="font-size:29px;color:#fff"></h2>
+<p>अगली संख्या पहचानो</p>
+<div id="logicOptions" style="display:grid;grid-template-columns:repeat(2,110px);gap:14px;margin:20px"></div>
+<h3 id="logicStatus">सही उत्तर चुनो</h3>
+<button id="logicNext" style="display:none;padding:14px 25px;border:0;border-radius:12px;background:#168cff;color:white;font-weight:bold">NEXT QUESTION</button>
+<button id="logicClose" style="margin-top:20px;padding:10px 22px;border-radius:10px;background:#303d60;color:white;border:1px solid #55dfff">CLOSE</button>`;
+document.body.appendChild(logicBox);
+
+function logicShowQuestion(){
+ logicAnswered=false;
+ const level=Math.floor(logicIndex/5)+1;
+ const item=logicQuestions[logicIndex];
+ document.getElementById('logicLevel').textContent='LEVEL '+level+' • QUESTION '+(logicIndex+1)+' • SCORE '+logicPoints;
+ document.getElementById('logicQuestion').textContent=item.q;
+ document.getElementById('logicStatus').textContent='सही उत्तर चुनो';
+ document.getElementById('logicNext').style.display='none';
+ const options=document.getElementById('logicOptions');
+ options.innerHTML='';
+ item.a.forEach((answer,i)=>{
+  const b=document.createElement('button');
+  b.textContent=answer;
+  b.style.cssText='width:110px;height:75px;border-radius:15px;background:#173b78;color:white;border:2px solid #55dfff;font-size:22px;font-weight:bold;';
+  b.addEventListener('click',()=>{
+   if(logicAnswered)return;
+   logicAnswered=true;
+   if(i===item.correct){
+    logicPoints+=100;
+    const score=document.getElementById('score');
+    score.textContent=Number(score.textContent)+100;
+    document.getElementById('logicStatus').textContent='सही जवाब! +100 अंक। '+item.why;
+    b.style.background='#168b60';
+   }else{
+    document.getElementById('logicStatus').textContent='गलत जवाब! सही उत्तर: '+item.a[item.correct]+'. '+item.why;
+    b.style.background='#a52c43';
+   }
+   document.getElementById('logicNext').style.display='block';
+   document.querySelectorAll('#logicOptions button').forEach(x=>x.disabled=true);
+  });
+  options.appendChild(b);
+ });
+}
+
+function startLogicMaster(){
+ logicIndex=0;
+ logicPoints=0;
+ logicQuestions=[logicMakeQuestion(1)];
+ logicBox.style.display='flex';
+ logicShowQuestion();
+}
+logicLaunch.addEventListener('click',startLogicMaster);
+
+document.getElementById('logicNext').addEventListener('click',()=>{
+ logicIndex++;
+ const level=Math.floor(logicIndex/5)+1;
+ logicQuestions[logicIndex]=logicMakeQuestion(level);
+ logicShowQuestion();
+});
+document.getElementById('logicClose').addEventListener('click',()=>{
+ logicBox.style.display='none';
+});
+
+// MINDVERSE_FOCUS_MASTER
+
+
+let focusLevel = 1;
+let focusTimer = null;
+let focusTime = 30;
+let focusFinished = false;
+let focusTarget = -1;
+
+const focusPairs = [
+ ['●','○'],
+ ['◆','◇'],
+ ['■','□'],
+ ['▲','△'],
+ ['★','☆']
+];
+
+const focusBox = document.createElement('div');
+focusBox.id = 'focusBox';
+focusBox.style.cssText =
+ 'display:none;position:fixed;inset:0;z-index:40;' +
+ 'background:#050817f5;color:white;flex-direction:column;' +
+ 'justify-content:center;align-items:center;padding:16px;' +
+ 'text-align:center;font-family:Arial;overflow:auto;';
+
+focusBox.innerHTML = `
+ <h1 style="color:#55dfff;font-size:32px">FOCUS MASTER</h1>
+ <h3 id="focusLevel">LEVEL 1</h3>
+ <p>अलग आकृति को ढूँढो!</p>
+ <h2 id="focusClock" style="color:#ffcf45">TIME: 30</h2>
+ <div id="focusGrid" style="
+ width:min(90vw,420px);
+ display:grid;
+ gap:8px;
+ margin:15px auto"></div>
+ <h3 id="focusStatus">ध्यान से देखो!</h3>
+ <button id="focusNext" style="
+ display:none;padding:14px 25px;border:0;
+ border-radius:12px;background:#168cff;
+ color:white;font-weight:bold;font-size:16px">
+ NEXT LEVEL
+ </button>
+ <button id="focusRetry" style="
+ display:none;padding:14px 25px;border:0;
+ border-radius:12px;background:#16a878;
+ color:white;font-weight:bold;font-size:16px">
+ RETRY LEVEL
+ </button>
+ <button id="focusClose" style="
+ margin-top:18px;padding:11px 25px;
+ border-radius:10px;background:#303d60;
+ color:white;border:1px solid #55dfff">
+ CLOSE
+ </button>
+`;
+
+document.body.appendChild(focusBox);
+
+const focusLaunch = document.createElement('button');
+focusLaunch.textContent = '🔍 FOCUS MASTER';
+focusLaunch.style.cssText =
+ 'position:fixed;top:205px;right:15px;z-index:12;' +
+ 'padding:12px;border:1px solid #55dfff;' +
+ 'border-radius:12px;background:#112e65;color:white;' +
+ 'font-weight:bold;';
+document.body.appendChild(focusLaunch);
+
+function focusStopTimer(){
+ if(focusTimer!==null){
+  clearInterval(focusTimer);
+  focusTimer=null;
+ }
+}
+
+function focusStartTimer(){
+ focusStopTimer();
+ focusTime=30;
+ document.getElementById('focusClock').textContent='TIME: 30';
+
+ focusTimer=setInterval(()=>{
+  focusTime--;
+  document.getElementById('focusClock').textContent=
+   'TIME: '+focusTime;
+
+  if(focusTime<=0){
+   focusStopTimer();
+   focusFinished=true;
+   document.getElementById('focusStatus').textContent=
+    'समय समाप्त! फिर से कोशिश करो।';
+   document.getElementById('focusRetry').style.display='block';
+  }
+ },1000);
+}
+
+function focusBuildLevel(){
+ focusStopTimer();
+ focusFinished=false;
+
+ document.getElementById('focusNext').style.display='none';
+ document.getElementById('focusRetry').style.display='none';
+ document.getElementById('focusLevel').textContent=
+  'LEVEL '+focusLevel;
+ document.getElementById('focusStatus').textContent=
+  'अलग आकृति को ढूँढो!';
+
+ const size=Math.min(10,4+Math.floor((focusLevel-1)/2));
+ const total=size*size;
+ const pair=focusPairs[(focusLevel-1)%focusPairs.length];
+ focusTarget=Math.floor(Math.random()*total);
+
+ const grid=document.getElementById('focusGrid');
+ grid.innerHTML='';
+ grid.style.gridTemplateColumns=
+  'repeat('+size+',minmax(0,1fr))';
+
+ for(let i=0;i<total;i++){
+  const b=document.createElement('button');
+  b.textContent=i===focusTarget?pair[1]:pair[0];
+  b.style.cssText=
+   'aspect-ratio:1;border-radius:12px;' +
+   'border:2px solid #55dfff;background:#153b78;' +
+   'color:white;font-size:clamp(22px,7vw,38px);' +
+   'font-weight:bold;padding:0;';
+
+  b.addEventListener('click',()=>{
+   if(focusFinished)return;
+
+   if(i===focusTarget){
+    focusFinished=true;
+    focusStopTimer();
+
+    document.getElementById('focusStatus').textContent=
+     'शानदार! सही आकृति मिल गई! +100 अंक';
+
+    const score=document.getElementById('score');
+    score.textContent=Number(score.textContent)+100;
+
+    b.style.background='#16a878';
+    document.getElementById('focusNext').style.display='block';
+   }else{
+    document.getElementById('focusStatus').textContent=
+     'यह सही नहीं है। दूसरी आकृति खोजो!';
+    b.style.background='#9b263c';
+    setTimeout(()=>{
+     if(!focusFinished)b.style.background='#153b78';
+    },350);
+   }
+  });
+
+  grid.appendChild(b);
+ }
+
+ focusStartTimer();
+}
+
+function startFocusMaster(){
+ focusLevel=1;
+ focusBox.style.display='flex';
+ focusBuildLevel();
+}
+
+focusLaunch.addEventListener('click',startFocusMaster);
+
+document.getElementById('focusNext').addEventListener('click',()=>{
+ if(false){
+  focusStopTimer();
+  focusFinished=true;
+  document.getElementById('focusLevel').textContent='MISSION COMPLETE';
+  document.getElementById('focusGrid').innerHTML='';
+  document.getElementById('focusClock').textContent='FINISHED!';
+  document.getElementById('focusStatus').textContent=
+   'तुमने सभी 5 लेवल पूरे कर लिए!';
+  document.getElementById('focusNext').style.display='none';
+  return;
+ }
+
+ focusLevel++;
+ focusBuildLevel();
+});
+
+document.getElementById('focusRetry').addEventListener('click',()=>{
+ focusBuildLevel();
+});
+
+document.getElementById('focusClose').addEventListener('click',()=>{
+ focusStopTimer();
+ focusBox.style.display='none';
+});
+
+
+// MINDVERSE_MATH_MASTER
+
+let mathLevel = 1;
+let mathQuestionNo = 0;
+let mathScore = 0;
+let mathTime = 20;
+let mathTimer = null;
+let mathAnswered = false;
+let mathCurrentAnswer = 0;
+let mathQuestions = [];
+
+const mathBox = document.createElement('div');
+mathBox.id = 'mathBox';
+mathBox.style.cssText =
+ 'display:none;position:fixed;inset:0;z-index:45;' +
+ 'background:#050817f7;color:white;flex-direction:column;' +
+ 'justify-content:center;align-items:center;padding:18px;' +
+ 'text-align:center;font-family:Arial;overflow:auto;';
+
+mathBox.innerHTML = `
+ <h1 style="color:#55dfff;font-size:32px">MATH MASTER</h1>
+ <h3 id="mathLevel">LEVEL 1</h3>
+ <p id="mathProgress">QUESTION 1 / 5</p>
+ <h2 id="mathTimer" style="color:#ffcf45">TIME: 20</h2>
+ <div id="mathQuestion" style="
+ font-size:38px;font-weight:bold;margin:25px 0;color:white">
+ 5 + 5 = ?
+ </div>
+ <div id="mathOptions" style="
+ display:grid;grid-template-columns:repeat(2, minmax(100px,130px));
+ gap:14px;margin:15px"></div>
+ <h3 id="mathStatus">सही उत्तर चुनो!</h3>
+ <button id="mathNext" style="
+ display:none;padding:14px 25px;border:0;border-radius:12px;
+ background:#168cff;color:white;font-size:16px;font-weight:bold">
+ NEXT QUESTION
+ </button>
+ <button id="mathClose" style="
+ margin-top:20px;padding:11px 25px;border-radius:10px;
+ background:#303d60;color:white;border:1px solid #55dfff">
+ CLOSE
+ </button>
+`;
+
+document.body.appendChild(mathBox);
+
+const mathLaunch = document.createElement('button');
+mathLaunch.textContent = '➗ MATH MASTER';
+mathLaunch.style.cssText =
+ 'position:fixed;top:255px;right:15px;z-index:12;' +
+ 'padding:12px;border:1px solid #55dfff;border-radius:12px;' +
+ 'background:#112e65;color:white;font-weight:bold;';
+document.body.appendChild(mathLaunch);
+
+function mathStopTimer(){
+ if(mathTimer!==null){
+  clearInterval(mathTimer);
+  mathTimer=null;
+ }
+}
+
+function mathMakeQuestion(level){
+ let a,b,answer,operator;
+
+ if(level===1){
+  operator='+';
+  a=Math.floor(Math.random()*20)+1;
+  b=Math.floor(Math.random()*20)+1;
+  answer=a+b;
+ }else if(level===2){
+  operator='−';
+  a=Math.floor(Math.random()*40)+10;
+  b=Math.floor(Math.random()*a);
+  answer=a-b;
+ }else if(level===3){
+  operator='×';
+  a=Math.floor(Math.random()*12)+2;
+  b=Math.floor(Math.random()*10)+2;
+  answer=a*b;
+ }else if(level===4){
+  operator='÷';
+  b=Math.floor(Math.random()*10)+2;
+  answer=Math.floor(Math.random()*12)+2;
+  a=b*answer;
+ }else{
+  const type=Math.floor(Math.random()*4);
+  if(type===0){
+   operator='+';
+   a=Math.floor(Math.random()*100)+20;
+   b=Math.floor(Math.random()*100)+10;
+   answer=a+b;
+  }else if(type===1){
+   operator='−';
+   a=Math.floor(Math.random()*150)+50;
+   b=Math.floor(Math.random()*a);
+   answer=a-b;
+  }else if(type===2){
+   operator='×';
+   a=Math.floor(Math.random()*20)+5;
+   b=Math.floor(Math.random()*15)+3;
+   answer=a*b;
+  }else{
+   operator='÷';
+   b=Math.floor(Math.random()*15)+2;
+   answer=Math.floor(Math.random()*20)+2;
+   a=b*answer;
+  }
+ }
+
+ let choices=new Set([answer]);
+ while(choices.size<4){
+  let wrong=answer+Math.floor(Math.random()*21)-10;
+  if(wrong>=0 && wrong!==answer)choices.add(wrong);
+  if(choices.size<4 && wrong<0)choices.add(answer+choices.size+2);
+ }
+
+ let options=[...choices];
+ for(let i=options.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [options[i],options[j]]=[options[j],options[i]];
+ }
+
+ return {
+  question:a+' '+operator+' '+b+' = ?',
+  answer:answer,
+  options:options
+ };
+}
+
+function mathNewLevel(){
+ mathQuestionNo=0;
+ mathQuestions=[];
+ for(let i=0;i<5;i++){
+  mathQuestions.push(mathMakeQuestion(mathLevel));
+ }
+ mathShowQuestion();
+}
+
+function mathShowQuestion(){
+ mathStopTimer();
+ mathAnswered=false;
+
+ if(mathQuestionNo>=5){
+  document.getElementById('mathQuestion').textContent=
+   'LEVEL '+mathLevel+' COMPLETE!';
+  document.getElementById('mathOptions').innerHTML='';
+  document.getElementById('mathStatus').textContent=
+   'बहुत अच्छा! अगले लेवल के लिए तैयार हो?';
+  document.getElementById('mathTimer').textContent='FINISHED';
+  document.getElementById('mathNext').textContent=
+   'NEXT LEVEL';
+  document.getElementById('mathNext').style.display='block';
+  return;
+ }
+
+ const item=mathQuestions[mathQuestionNo];
+ mathCurrentAnswer=item.answer;
+
+ document.getElementById('mathLevel').textContent=
+  'LEVEL '+mathLevel+' • SCORE '+mathScore;
+ document.getElementById('mathProgress').textContent=
+  'QUESTION '+(mathQuestionNo+1)+' / 5';
+ document.getElementById('mathQuestion').textContent=item.question;
+ document.getElementById('mathStatus').textContent='सही उत्तर चुनो!';
+ document.getElementById('mathNext').style.display='none';
+
+ const options=document.getElementById('mathOptions');
+ options.innerHTML='';
+
+ item.options.forEach(value=>{
+  const b=document.createElement('button');
+  b.textContent=value;
+  b.style.cssText=
+   'min-height:75px;border-radius:15px;' +
+   'background:#173b78;color:white;border:2px solid #55dfff;' +
+   'font-size:25px;font-weight:bold;';
+
+  b.addEventListener('click',()=>{
+   if(mathAnswered)return;
+   mathAnswered=true;
+   mathStopTimer();
+
+   if(value===mathCurrentAnswer){
+    mathScore+=100;
+    const score=document.getElementById('score');
+    score.textContent=Number(score.textContent)+100;
+    document.getElementById('mathStatus').textContent=
+     'सही जवाब! +100 अंक';
+    b.style.background='#168b60';
+   }else{
+    document.getElementById('mathStatus').textContent=
+     'गलत जवाब! सही उत्तर: '+mathCurrentAnswer;
+    b.style.background='#a52c43';
+   }
+
+   document.getElementById('mathNext').textContent='NEXT QUESTION';
+   document.getElementById('mathNext').style.display='block';
+   document.querySelectorAll('#mathOptions button')
+    .forEach(x=>x.disabled=true);
+  });
+
+  options.appendChild(b);
+ });
+
+ mathTime=20;
+ document.getElementById('mathTimer').textContent='TIME: 20';
+
+ mathTimer=setInterval(()=>{
+  mathTime--;
+  document.getElementById('mathTimer').textContent=
+   'TIME: '+mathTime;
+
+  if(mathTime<=0){
+   mathStopTimer();
+   mathAnswered=true;
+   document.getElementById('mathStatus').textContent=
+    'समय समाप्त! सही उत्तर: '+mathCurrentAnswer;
+   document.getElementById('mathNext').textContent='NEXT QUESTION';
+   document.getElementById('mathNext').style.display='block';
+   document.querySelectorAll('#mathOptions button')
+    .forEach(x=>x.disabled=true);
+  }
+ },1000);
+}
+
+function startMathMaster(){
+ mathStopTimer();
+ mathLevel=1;
+ mathScore=0;
+ mathBox.style.display='flex';
+ mathNewLevel();
+}
+
+mathLaunch.addEventListener('click',startMathMaster);
+
+document.getElementById('mathNext').addEventListener('click',()=>{
+ if(mathQuestionNo>=5){
+  if(false){
+   mathStopTimer();
+   document.getElementById('mathQuestion').textContent=
+    'MISSION COMPLETE!';
+   document.getElementById('mathOptions').innerHTML='';
+   document.getElementById('mathStatus').textContent=
+    'सभी 5 लेवल पूरे! कुल अंक: '+mathScore;
+   document.getElementById('mathTimer').textContent='FINISHED';
+   document.getElementById('mathNext').style.display='none';
+   return;
+  }
+  mathLevel++;
+  mathNewLevel();
+ }else{
+  mathQuestionNo++;
+  mathShowQuestion();
+ }
+});
+
+document.getElementById('mathClose').addEventListener('click',()=>{
+ mathStopTimer();
+ mathBox.style.display='none';
+});
+
+
+// MINDVERSE_MEMORY_WORLD
+
+let mwLevel = 1;
+let mwTargets = [];
+let mwFound = [];
+let mwTimer = null;
+let mwFinished = false;
+let mwShowing = true;
+
+const mwBox = document.createElement('div');
+mwBox.id = 'mwBox';
+mwBox.style.cssText =
+ 'display:none;position:fixed;inset:0;z-index:50;' +
+ 'background:#050817f7;color:white;flex-direction:column;' +
+ 'justify-content:center;align-items:center;padding:15px;' +
+ 'text-align:center;font-family:Arial;overflow:auto;';
+
+mwBox.innerHTML = `
+ <h1 style="color:#55dfff;font-size:30px">MEMORY WORLD</h1>
+ <h3 id="mwLevel">LEVEL 1</h3>
+ <p id="mwInstruction">सितारों की जगह याद करो!</p>
+ <h2 id="mwTimer" style="color:#ffcf45">देखो...</h2>
+ <div id="mwGrid" style="
+ width:min(88vw,390px);
+ display:grid;gap:9px;margin:20px auto"></div>
+ <h3 id="mwStatus">ध्यान से याद करो!</h3>
+ <button id="mwNext" style="
+ display:none;padding:14px 25px;border:0;border-radius:12px;
+ background:#168cff;color:white;font-size:17px;font-weight:bold">
+ NEXT LEVEL
+ </button>
+ <button id="mwRetry" style="
+ display:none;padding:12px 22px;border:0;border-radius:12px;
+ background:#168b60;color:white;font-size:16px">
+ RETRY
+ </button>
+ <button id="mwClose" style="
+ margin-top:15px;padding:11px 25px;border-radius:10px;
+ background:#303d60;color:white;border:1px solid #55dfff">
+ CLOSE
+ </button>
+`;
+
+document.body.appendChild(mwBox);
+
+const mwLaunch = document.createElement('button');
+mwLaunch.textContent = '⭐ MEMORY WORLD';
+mwLaunch.style.cssText =
+ 'position:fixed;top:305px;right:15px;z-index:15;' +
+ 'padding:12px;border:1px solid #55dfff;border-radius:12px;' +
+ 'background:#112e65;color:white;font-weight:bold;';
+document.body.appendChild(mwLaunch);
+
+function mwStopTimer(){
+ if(mwTimer!==null){
+  clearInterval(mwTimer);
+  mwTimer=null;
+ }
+}
+
+function mwStartLevel(){
+ mwStopTimer();
+
+ mwFinished=false;
+ mwShowing=true;
+ mwFound=[];
+
+ document.getElementById('mwNext').style.display='none';
+ document.getElementById('mwRetry').style.display='none';
+
+ const size=Math.min(10,2+mwLevel);
+ const total=size*size;
+ const count=Math.min(size*size-1, mwLevel+2);
+
+ document.getElementById('mwLevel').textContent=
+  'LEVEL '+mwLevel+' • '+count+' STARS';
+
+ document.getElementById('mwInstruction').textContent=
+  'सितारों की जगह याद करो!';
+
+ document.getElementById('mwStatus').textContent=
+  'ध्यान से देखो...';
+
+ const grid=document.getElementById('mwGrid');
+ grid.innerHTML='';
+ grid.style.gridTemplateColumns='repeat('+size+',1fr)';
+
+ mwTargets=[];
+
+ while(mwTargets.length<count){
+  const pos=Math.floor(Math.random()*total);
+  if(!mwTargets.includes(pos))mwTargets.push(pos);
+ }
+
+ for(let i=0;i<total;i++){
+  const cell=document.createElement('button');
+  cell.dataset.index=i;
+  cell.textContent=mwTargets.includes(i)?'⭐':'';
+  cell.style.cssText=
+   'aspect-ratio:1;border-radius:12px;' +
+   'border:2px solid #55dfff;background:#153b78;' +
+   'color:#ffdb45;font-size:clamp(22px,7vw,38px);';
+
+  cell.addEventListener('click',()=>{
+   if(mwFinished || mwShowing)return;
+
+   const index=Number(cell.dataset.index);
+
+   if(mwFound.includes(index))return;
+
+   if(mwTargets.includes(index)){
+    mwFound.push(index);
+    cell.textContent='⭐';
+    cell.style.background='#168b60';
+
+    if(mwFound.length===mwTargets.length){
+     mwFinished=true;
+     mwStopTimer();
+
+     document.getElementById('mwStatus').textContent=
+      'शानदार! सभी सितारे मिल गए! +100 अंक';
+
+     const score=document.getElementById('score');
+     if(score){
+      score.textContent=Number(score.textContent)+100;
+     }
+
+     document.getElementById('mwNext').style.display='block';
+    }
+   }else{
+    cell.textContent='❌';
+    cell.style.background='#a52c43';
+
+    setTimeout(()=>{
+     if(!mwFinished){
+      cell.textContent='';
+      cell.style.background='#153b78';
+     }
+    },500);
+   }
+  });
+
+  grid.appendChild(cell);
+ }
+
+ document.getElementById('mwTimer').textContent=
+  'याद करो: 3 सेकंड';
+
+ setTimeout(()=>{
+  if(!mwBox.isConnected || mwBox.style.display==='none')return;
+
+  mwShowing=false;
+
+  grid.querySelectorAll('button').forEach(cell=>{
+   cell.textContent='';
+  });
+
+  document.getElementById('mwInstruction').textContent=
+   'अब सितारों की जगह चुनो!';
+  document.getElementById('mwStatus').textContent=
+   'सही जगहों पर टैप करो!';
+  document.getElementById('mwTimer').textContent=
+   'ढूँढो: '+count+' सितारे';
+ },3000);
+}
+
+function startMemoryWorld(){
+ mwLevel=1;
+ mwBox.style.display='flex';
+ mwStartLevel();
+}
+
+mwLaunch.addEventListener('click',startMemoryWorld);
+
+document.getElementById('mwNext').addEventListener('click',()=>{
+ if(false){
+  document.getElementById('mwGrid').innerHTML='';
+  document.getElementById('mwStatus').textContent=
+   'तुमने MEMORY WORLD के सभी 5 लेवल पूरे कर लिए!';
+  document.getElementById('mwInstruction').textContent=
+   'MISSION COMPLETE!';
+  document.getElementById('mwTimer').textContent='FINISHED';
+  document.getElementById('mwNext').style.display='none';
+  return;
+ }
+
+ mwLevel++;
+ mwStartLevel();
+});
+
+document.getElementById('mwRetry').addEventListener('click',()=>{
+ mwStartLevel();
+});
+
+document.getElementById('mwClose').addEventListener('click',()=>{
+ mwStopTimer();
+ mwBox.style.display='none';
+});
+
+
+// MINDVERSE_PATTERN_MASTER
+(function(){
+const style=document.createElement('style');
+style.textContent=`
+#mwPatternBtn{position:fixed!important;top:420px!important;left:12px!important;right:auto!important;z-index:30;background:#7c3aed;color:white;border:2px solid #c4b5fd;border-radius:12px;padding:10px 14px;font-weight:bold}
+#mwPatternBox{position:fixed;inset:0;z-index:1000;background:rgba(8,12,30,.96);color:white;display:none;align-items:center;justify-content:center;font-family:Arial;padding:18px}
+#mwPatternCard{width:min(430px,95vw);background:#172554;border:2px solid #818cf8;border-radius:20px;padding:22px;text-align:center;box-shadow:0 0 30px #4f46e5}
+.mwpOpt{display:block;width:100%;padding:14px;margin:10px 0;border:0;border-radius:12px;background:#312e81;color:white;font-size:18px;font-weight:bold}
+#mwpQuestion{font-size:27px;font-weight:bold;margin:22px 0}
+`;
+document.head.appendChild(style);
+
+const btn=document.createElement('button');
+btn.id='mwPatternBtn';
+btn.style.setProperty('position','fixed','important');
+btn.style.setProperty('top','420px','important');
+btn.style.setProperty('left','12px','important');
+btn.style.setProperty('right','auto','important');
+btn.textContent='🧩 PATTERN';
+document.body.appendChild(btn);
+
+const box=document.createElement('div');
+box.id='mwPatternBox';
+box.innerHTML=`
+<div id="mwPatternCard">
+<h2>🧩 PATTERN MASTER</h2>
+<div id="mwpLevel">LEVEL 1</div>
+<div id="mwpScore">SCORE: 0</div>
+<div id="mwpQuestion">?</div>
+<div id="mwpOptions"></div>
+<div id="mwpFeedback"></div>
+<button class="mwpOpt" id="mwpClose">EXIT</button>
+</div>`;
+document.body.appendChild(box);
+
+const levels=[
+{q:'2, 4, 6, 8, ?',a:['9','10','12','14'],c:1},
+{q:'3, 6, 12, 24, ?',a:['30','36','48','42'],c:2},
+{q:'1, 4, 9, 16, ?',a:['20','24','25','36'],c:2},
+{q:'A, C, E, G, ?',a:['H','I','J','K'],c:1},
+{q:'🔴 🔵 🔴 🔵 🔴 ?',a:['🔴','🟢','🟡','🔵'],c:3}
+];
+let level=0,score=0,locked=false;
+
+function show(){
+locked=false;
+document.getElementById('mwpLevel').textContent='LEVEL '+(level+1)+' / 5';
+document.getElementById('mwpScore').textContent='SCORE: '+score;
+document.getElementById('mwpQuestion').textContent=levels[level].q;
+document.getElementById('mwpFeedback').textContent='Choose the correct answer';
+const options=document.getElementById('mwpOptions');
+options.innerHTML='';
+levels[level].a.forEach((v,i)=>{
+const b=document.createElement('button');
+b.className='mwpOpt';
+b.textContent=v;
+b.onclick=()=>{
+if(locked)return;
+locked=true;
+if(i===levels[level].c){
+score+=100;
+document.getElementById('mwpFeedback').textContent='✅ CORRECT! +100 POINTS';
+}else{
+document.getElementById('mwpFeedback').textContent='❌ NOT CORRECT. Correct: '+levels[level].a[levels[level].c];
+}
+document.getElementById('mwpScore').textContent='SCORE: '+score;
+setTimeout(()=>{
+level++;
+if(level>=levels.length){
+document.getElementById('mwpQuestion').textContent='🏆 CHALLENGE COMPLETE!';
+document.getElementById('mwpLevel').textContent='ALL 5 LEVELS COMPLETED';
+document.getElementById('mwpFeedback').textContent='FINAL SCORE: '+score+' / 500';
+options.innerHTML='';
+const again=document.createElement('button');
+again.className='mwpOpt';
+again.textContent='PLAY AGAIN';
+again.onclick=()=>{level=0;score=0;show();};
+options.appendChild(again);
+}else show();
+},1100);
+};
+options.appendChild(b);
+});
+}
+
+btn.onclick=()=>{level=0;score=0;box.style.display='flex';show();};
+document.getElementById('mwpClose').onclick=()=>box.style.display='none';
+})();
+
+
+// MINDVERSE_SPEED_MASTER
+(function(){
+const style=document.createElement('style');
+style.textContent=`
+#mwSpeedBtn{position:fixed!important;top:58vh!important;bottom:auto!important;left:12px!important;right:auto!important;z-index:99999!important;background:#ea580c;color:white;border:2px solid #fdba74;border-radius:12px;padding:12px 14px;font-weight:bold}
+#mwSpeedBox{position:fixed;inset:0;z-index:1100;background:rgba(5,10,25,.97);color:white;display:none;align-items:center;justify-content:center;font-family:Arial;padding:16px}
+#mwSpeedCard{width:min(430px,95vw);background:#431407;border:2px solid #fb923c;border-radius:20px;padding:22px;text-align:center}
+.mwsOpt{display:block;width:100%;padding:14px;margin:10px 0;border:0;border-radius:12px;background:#9a3412;color:white;font-size:19px;font-weight:bold}
+#mwsQuestion{font-size:27px;font-weight:bold;margin:22px 0}
+#mwsTimer{font-size:25px;color:#fbbf24;font-weight:bold}
+`;
+document.head.appendChild(style);
+
+const btn=document.createElement('button');
+btn.id='mwSpeedBtn';
+btn.style.setProperty('position','fixed','important');
+btn.style.setProperty('top','58vh','important');
+btn.style.setProperty('bottom','auto','important');
+btn.style.setProperty('left','12px','important');
+btn.style.setProperty('right','auto','important');
+btn.style.setProperty('z-index','99999','important');
+btn.textContent='⚡ SPEED MASTER';
+document.body.appendChild(btn);
+
+const box=document.createElement('div');
+box.id='mwSpeedBox';
+box.innerHTML=`
+<div id="mwSpeedCard">
+<h2>⚡ SPEED MASTER</h2>
+<div id="mwsLevel">LEVEL 1 / 5</div>
+<div id="mwsScore">SCORE: 0</div>
+<div id="mwsTimer">TIME: 10s</div>
+<div id="mwsQuestion">?</div>
+<div id="mwsOptions"></div>
+<div id="mwsFeedback">Answer quickly!</div>
+<button class="mwsOpt" id="mwsClose">EXIT</button>
+</div>`;
+document.body.appendChild(box);
+
+
+let level=1,questionNo=0,score=0,time=10,timer=null,locked=false;
+let currentQuestion=null;
+
+function stopTimer(){
+ if(timer!==null){
+  clearInterval(timer);
+  timer=null;
+ }
+}
+
+function speedMakeQuestion(lv){
+ const max=Math.min(99,10+lv*5);
+ const type=Math.floor(Math.random()*5);
+ let q,a;
+
+ if(type===0){
+  const x=rand(2,max),y=rand(2,max);
+  q=x+' + '+y+' = ?'; a=x+y;
+ }else if(type===1){
+  const x=rand(5,max+10),y=rand(1,x-1);
+  q=x+' - '+y+' = ?'; a=x-y;
+ }else if(type===2){
+  const x=rand(2,Math.min(30,5+lv)),y=rand(2,Math.min(20,4+lv));
+  q=x+' × '+y+' = ?'; a=x*y;
+ }else if(type===3){
+  const y=rand(2,Math.min(20,4+lv)),answer=rand(2,Math.min(30,5+lv));
+  const x=y*answer;
+  q=x+' ÷ '+y+' = ?'; a=answer;
+ }else{
+  const first=rand(2,max),step=rand(2,Math.min(30,5+lv));
+  q='Next number: '+first+', '+(first+step)+', '+(first+2*step)+', ?';
+  a=first+3*step;
+ }
+
+ const values=new Set([a]);
+ while(values.size<4){
+  const offset=rand(1,Math.max(4,Math.floor(a/2)+lv+2));
+  const candidate=Math.random()<0.5?a+offset:Math.max(0,a-offset);
+  values.add(candidate);
+ }
+ const answers=Array.from(values).sort(()=>Math.random()-0.5);
+ return {q:q,a:answers.map(String),c:answers.indexOf(a)};
+}
+
+function rand(min,max){
+ return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function finishLevel(correct,answer){
+ if(locked)return;
+ locked=true;
+ stopTimer();
+
+ if(correct){
+  score+=100;
+  document.getElementById('mwsFeedback').textContent='CORRECT! +100 POINTS';
+ }else{
+  document.getElementById('mwsFeedback').textContent=
+   'TIME UP / WRONG! Correct answer: '+currentQuestion.a[currentQuestion.c];
+ }
+
+ document.getElementById('mwsScore').textContent='SCORE: '+score;
+
+ setTimeout(()=>{
+  questionNo++;
+  level=Math.floor(questionNo/5)+1;
+  showQuestion();
+ },900);
+}
+
+function showQuestion(){
+ locked=false;
+ time=Math.max(4,10-Math.floor((level-1)/3));
+ currentQuestion=speedMakeQuestion(level);
+
+ document.getElementById('mwsLevel').textContent=
+  'LEVEL '+level+' • QUESTION '+((questionNo%5)+1)+'/5';
+ document.getElementById('mwsScore').textContent='SCORE: '+score;
+ document.getElementById('mwsTimer').textContent='TIME: '+time+'s';
+ document.getElementById('mwsQuestion').textContent=currentQuestion.q;
+ document.getElementById('mwsFeedback').textContent='Choose quickly!';
+
+ const options=document.getElementById('mwsOptions');
+ options.innerHTML='';
+
+ currentQuestion.a.forEach((answer,i)=>{
+  const b=document.createElement('button');
+  b.className='mwsOpt';
+  b.textContent=answer;
+  b.onclick=()=>finishLevel(i===currentQuestion.c,i);
+  options.appendChild(b);
+ });
+
+ stopTimer();
+ timer=setInterval(()=>{
+  if(locked)return;
+  time--;
+  document.getElementById('mwsTimer').textContent='TIME: '+time+'s';
+  if(time<=0)finishLevel(false,null);
+ },1000);
+}
+
+function startGame(){
+ stopTimer();
+ questionNo=0;
+ level=1;
+ score=0;
+ locked=false;
+ box.style.display='flex';
+ showQuestion();
+}
+
+document.getElementById('mwsClose').onclick=()=>{
+ stopTimer();
+ box.style.display='none';
+};
+btn.onclick=startGame;
+
+document.getElementById('mwsClose').onclick=()=>{
+stopTimer();
+box.style.display='none';
+};
+})();
+
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+ const t=clock.elapsedTime;
+ brain.rotation.y=t*.35;
+ brain.position.y=4+Math.sin(t*1.3)*.3;
+ wire.rotation.y=-t*.25;
+ if(started){
+  const forward=-joyY,side=joyX;
+  const direction=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));
+  const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+  const movement=new THREE.Vector3();
+  movement.addScaledVector(direction,-forward);
+  movement.addScaledVector(right,side);
+  if(movement.length()>0){
+   movement.normalize();
+   player.position.addScaledVector(movement,6*dt);
+   player.rotation.y=Math.atan2(movement.x,movement.z);
+  }
+  if(jumping){
+   player.position.y+=verticalSpeed*dt;
+   verticalSpeed-=18*dt;
+   if(player.position.y<=0){
+    player.position.y=0;verticalSpeed=0;jumping=false;
+   }
+  }
+  player.position.x=THREE.MathUtils.clamp(player.position.x,-65,65);
+  player.position.z=THREE.MathUtils.clamp(player.position.z,-65,65);
+  updateCamera();
+ }
+ updateDoor();
+ renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>

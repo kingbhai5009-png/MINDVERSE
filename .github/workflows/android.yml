@@ -35,7 +35,7 @@ jobs:
       - name: Prepare game files
         run: |
           mkdir -p www
-          cp index.html www/index.html
+          cp mindverse-five-master.html www/index.html
           rm -rf www/assets
           cp -r assets www/assets
 
