@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d20">
+<title>MIND HACK</title>
+<style>
+
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:white;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at center,#102d40,#030b19 75%);
+ overflow-x:hidden
+}
+#matrix{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:0;pointer-events:none;opacity:.55
+}
+header,main,footer{position:relative;z-index:2}
+header{
+ padding:27px 14px;text-align:center;
+ background:linear-gradient(145deg,#263d62,#101b36);
+ border-bottom:3px solid #476b91;
+ box-shadow:0 9px 20px #0009,inset 0 3px 8px #ffffff30;
+ border-radius:0 0 25px 25px
+}
+.logo{
+ font-size:clamp(30px,8vw,43px);font-weight:1000;
+ color:#83efff;letter-spacing:2px;
+ text-shadow:0 4px 0 #246b87,0 7px 12px #0009
+}
+.sub{color:#d5e5f6;margin-top:9px;font-size:14px}
+main{max-width:600px;margin:auto;padding:20px 16px}
+#home h2{
+ text-align:center;margin:65px 0 35px;
+ font-size:clamp(23px,6vw,32px);
+ text-shadow:0 3px 5px #000
+}
+.game-list{display:grid;gap:23px}
+.game-btn{
+ position:relative;overflow:hidden;
+ width:100%;min-height:125px;padding:20px;
+ border:3px solid #ffffff35;border-radius:28px;
+ color:white;font-size:clamp(19px,5vw,25px);
+ font-weight:1000;text-align:left;
+ display:flex;align-items:center;gap:22px;
+ text-shadow:0 3px 2px #0008;
+ box-shadow:0 10px 0 #0005,0 16px 22px #0008,
+ inset 0 5px 9px #ffffff55,inset 0 -7px 10px #0003;
+ transition:transform .15s,filter .15s
+}
+.game-btn span{
+ font-size:48px;filter:drop-shadow(0 4px 2px #0005)
+}
+.game-btn:nth-child(1){
+ background:linear-gradient(145deg,#38c77d,#087c47)
+}
+.game-btn:nth-child(2){
+ background:linear-gradient(145deg,#f5a6a8,#b95775)
+}
+.game-btn:nth-child(3){
+ background:linear-gradient(145deg,#ffdf38,#c28b00)
+}
+.game-btn:nth-child(4){
+ background:linear-gradient(145deg,#4d91e6,#17458c)
+}
+.game-btn:nth-child(5){
+ background:linear-gradient(145deg,#ad58db,#6326a2)
+}
+.game-btn:before{
+ content:"";position:absolute;inset:5px;
+ border-radius:21px;pointer-events:none;
+ background:linear-gradient(135deg,#ffffff28,transparent 45%,#00000012)
+}
+.game-btn:active{
+ transform:translateY(6px) scale(.98);
+ filter:brightness(1.12);
+ box-shadow:0 3px 0 #0005,inset 0 4px 8px #0003
+}
+#hacker{
+ position:fixed;z-index:1;pointer-events:none;
+ width:min(90vw,470px);height:490px;
+ top:29%;left:50%;transform:translateX(-50%);
+ opacity:.23;filter:drop-shadow(0 0 12px #39fff0)
+}
+#play{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.back{background:linear-gradient(145deg,#527bb5,#18335f);color:white;border:2px solid #ffffff50;border-radius:15px;padding:13px 17px;font-size:16px;box-shadow:0 5px 0 #07152e}
+.stat{background:#17335a;padding:12px;border-radius:14px;color:#72edff;font-weight:bold;font-size:14px}
+.card{background:linear-gradient(145deg,#1b3760,#0c1933);border:2px solid #547da9;border-radius:25px;padding:22px 16px;text-align:center;min-height:360px;box-shadow:0 9px 0 #0005,inset 0 4px 9px #ffffff20}
+#gameName{color:#72eaff;font-size:23px}
+#instruction{color:#bdcbea;font-size:14px;min-height:22px}
+#question{font-size:27px;font-weight:bold;margin:26px 0;line-height:1.5;overflow-wrap:anywhere}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.opt{border:2px solid #ffffff50;background:linear-gradient(145deg,#3974ae,#163d70);color:white;border-radius:16px;padding:16px 8px;font-size:20px;font-weight:bold;min-height:58px;box-shadow:0 5px 0 #07172d,inset 0 3px 6px #ffffff40}
+#feedback{min-height:28px;margin-top:18px;font-weight:bold;color:#63e9bd}
+#next{display:none;margin-top:14px;width:100%;background:linear-gradient(145deg,#40d6e9,#1686b8);color:#061426;border:0;border-radius:15px;padding:16px;font-size:17px;font-weight:bold;box-shadow:0 5px 0 #075477}
+#memoryGrid{display:grid;gap:7px;margin:20px auto;max-width:360px}
+.cell{aspect-ratio:1;border:2px solid #ffffff40;background:linear-gradient(145deg,#315786,#122b50);border-radius:12px;font-size:22px;color:#fff;box-shadow:0 4px 0 #06152b}
+.cell.target{background:#f6c84b;color:#111}
+.cell.found{background:#16a77b;color:white}
+#timer{color:#ffd65a;font-size:19px;font-weight:bold}
+footer{text-align:center;color:#91abc8;padding:25px;font-size:12px}
+
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<svg id="hacker" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <path d="M200 20 C110 20 75 100 90 190 L40 330 L70 470 L330 470 L360 330 L310 190 C325 100 290 20 200 20Z" stroke="#7affef" stroke-width="9"/>
+ <path d="M120 190 L200 110 L280 190 L250 260 L150 260Z" stroke="#7affef" stroke-width="7"/>
+ <path d="M90 310 L155 265 L245 265 L310 310" stroke="#7affef" stroke-width="8"/>
+ <path d="M150 350 L200 390 L250 350" stroke="#7affef" stroke-width="7"/>
+</svg>
+<header>
+ <div class="logo">MIND HACK</div>
+ <div class="sub">FIVE GAMES • UNLIMITED LEVELS</div>
+</header>
+<main>
+<section id="home">
+ <h2>CHOOSE YOUR GAME</h2>
+ <div class="game-list">
+  <button class="game-btn" onclick="startGame('logic')"><span>🧠</span> LOGIC MASTER</button>
+  <button class="game-btn" onclick="startGame('focus')"><span>🔍</span> FOCUS MASTER</button>
+  <button class="game-btn" onclick="startGame('math')"><span>➗</span> MATH MASTER</button>
+  <button class="game-btn" onclick="startGame('memory')"><span>⭐</span> MEMORY WORLD</button>
+  <button class="game-btn" onclick="startGame('speed')"><span>⚡</span> SPEED MASTER</button>
+ </div>
+</section>
+<section id="play">
+ <div class="top">
+  <button class="back" onclick="goHome()">← HOME</button>
+  <div class="stat" id="levelScore">LEVEL 1 • SCORE 0</div>
+ </div>
+ <div class="card">
+  <h2 id="gameName"></h2>
+  <div id="instruction"></div>
+  <div id="timer"></div>
+  <div id="question"></div>
+  <div id="options"></div>
+  <div id="feedback"></div>
+  <button id="next" onclick="nextQuestion()">NEXT QUESTION →</button>
+ </div>
+</section>
+</main>
+<footer>MADE FOR MIND HACK</footer>
+<script>
+const $=id=>document.getElementById(id);
+let mode='',level=1,score=0,round=0,answer=null,locked=false,timer=null,time=0;
+let memoryTargets=[],memoryFound=[],memorySize=0,focusTarget='';
+const names={logic:'🧠 LOGIC MASTER',focus:'🔍 FOCUS MASTER',math:'➗ MATH MASTER',memory:'⭐ MEMORY WORLD',speed:'⚡ SPEED MASTER'};
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function goHome(){stopTimer();$('play').style.display='none';$('home').style.display='block'}
+function startGame(m){
+ stopTimer();mode=m;level=1;score=0;round=0;
+ $('home').style.display='none';$('play').style.display='block';
+ $('gameName').textContent=names[m];newQuestion();
+}
+function updateStats(){$('levelScore').textContent='LEVEL '+level+' • SCORE '+score}
+function clearGame(){
+ $('question').textContent='';$('options').innerHTML='';
+ $('feedback').textContent='';$('next').style.display='none';
+ $('timer').textContent='';$('instruction').textContent='';
+}
+function newQuestion(){
+ stopTimer();locked=false;clearGame();updateStats();
+ if(mode==='logic')logicQuestion();
+ if(mode==='math')mathQuestion();
+ if(mode==='speed')speedQuestion();
+ if(mode==='focus')focusQuestion();
+ if(mode==='memory')memoryQuestion();
+}
+function makeOptions(correct){
+ let set=new Set([correct]);
+ while(set.size<4){
+  let v=correct+rand(-Math.max(5,level*3),Math.max(5,level*3));
+  if(v>=0&&v!==correct)set.add(v);
+ }
+ return shuffle([...set]);
+}
+function showOptions(values,correct){
+ answer=correct;
+ values.forEach(v=>{
+  let b=document.createElement('button');b.className='opt';b.textContent=v;
+  b.onclick=()=>choose(v===correct);$('options').appendChild(b);
+ });
+}
+function logicQuestion(){
+ let type=rand(0,3),a=rand(2,10+level*3),d=rand(2,5+level);
+ let seq=[],correct;
+ if(type===0){for(let i=0;i<4;i++)seq.push(a+i*d);correct=a+4*d}
+ else if(type===1){for(let i=0;i<4;i++)seq.push(a*Math.pow(2,i));correct=a*16}
+ else if(type===2){let n=rand(2,8+level);seq=[n,n+2,n+6,n+12];correct=n+20}
+ else{for(let i=0;i<4;i++)seq.push(a*5-i*d);correct=a*5-4*d}
+ $('question').textContent=seq.join(', ')+', ?';
+ $('instruction').textContent='Find the next number';
+ showOptions(makeOptions(correct),correct);
+}
+function mathQuestion(){
+ let type=rand(0,3),a,b,c;
+ let max=Math.min(500,10+level*12);
+ if(type===0){a=rand(2,max);b=rand(2,max);c=a+b}
+ if(type===1){a=rand(5,max+20);b=rand(1,a-1);c=a-b}
+ if(type===2){a=rand(2,Math.min(30,5+level));b=rand(2,Math.min(20,4+level));c=a*b}
+ if(type===3){b=rand(2,Math.min(20,4+level));c=rand(2,Math.min(30,5+level));a=b*c}
+ $('question').textContent=type===3?a+' ÷ '+b+' = ?':a+' '+['+','-','×'][type]+' '+b+' = ?';
+ $('instruction').textContent='Solve the question';
+ showOptions(makeOptions(c),c);
+}
+function speedQuestion(){
+ mathQuestion();
+ $('instruction').textContent='⚡ Answer before time runs out!';
+ time=Math.max(4,10-Math.floor((level-1)/3));
+ $('timer').textContent='TIME: '+time+'s';
+ timer=setInterval(()=>{
+  if(locked)return;
+  time--;$('timer').textContent='TIME: '+time+'s';
+  if(time<=0)choose(false,true);
+ },1000);
+}
+function focusQuestion(){
+ let size=Math.min(8,3+Math.floor(level/2));
+ let symbols=['●','◆','▲','■','★','✚'];
+ focusTarget=symbols[rand(0,symbols.length-1)];
+ let cells=Array.from({length:size*size},()=>symbols[rand(0,symbols.length-1)]);
+ let targetIndex=rand(0,cells.length-1);cells[targetIndex]=focusTarget;
+ $('question').textContent='Find: '+focusTarget;
+ $('instruction').textContent='Tap the matching symbol';
+ let grid=document.createElement('div');grid.id='memoryGrid';
+ grid.style.gridTemplateColumns=`repeat(${size},1fr)`;
+ cells.forEach((v,i)=>{
+  let b=document.createElement('button');b.className='cell';b.textContent=v;
+  b.onclick=()=>{if(locked)return;if(i===targetIndex){choose(true)}else{$('feedback').textContent='Try again!'}};
+  grid.appendChild(b);
+ });
+ $('options').appendChild(grid);
+}
+function memoryQuestion(){
+ memorySize=Math.min(8,2+Math.floor(level/2));
+ let total=memorySize*memorySize;
+ let count=Math.min(total-1,level+2);
+ memoryTargets=shuffle([...Array(total).keys()]).slice(0,count);
+ memoryFound=[];
+ $('instruction').textContent='Memorize the highlighted stars';
+ $('question').textContent='Remember the positions!';
+ let grid=document.createElement('div');grid.id='memoryGrid';
+ grid.style.gridTemplateColumns=`repeat(${memorySize},1fr)`;
+ for(let i=0;i<total;i++){
+  let b=document.createElement('button');b.className='cell';b.dataset.index=i;
+  if(memoryTargets.includes(i)){b.classList.add('target');b.textContent='★'}
+  grid.appendChild(b);
+ }
+ $('options').appendChild(grid);
+ setTimeout(()=>{
+  if(mode!=='memory'||locked)return;
+  document.querySelectorAll('.cell').forEach(b=>{b.classList.remove('target');b.textContent='?'});
+  $('instruction').textContent='Tap all the star positions';
+  $('question').textContent='Find '+count+' stars';
+  document.querySelectorAll('.cell').forEach(b=>{
+   b.onclick=()=>{
+    if(locked)return;
+    let i=Number(b.dataset.index);
+    if(memoryFound.includes(i))return;
+    if(memoryTargets.includes(i)){
+     memoryFound.push(i);b.classList.add('found');b.textContent='★';
+     if(memoryFound.length===memoryTargets.length)choose(true);
+    }else{$('feedback').textContent='Not this one. Keep looking!';}
+   };
+  });
+ },1800);
+}
+function choose(correct,timeout=false){
+ if(locked)return;locked=true;stopTimer();
+ if(correct){score+=100;$('feedback').textContent='CORRECT! +100 POINTS';}
+ else{$('feedback').textContent=timeout?'TIME UP! TRY THE NEXT QUESTION':'NOT QUITE. NEXT QUESTION';}
+ updateStats();
+ document.querySelectorAll('#options button').forEach(b=>b.disabled=true);
+ $('next').style.display='block';
+}
+function nextQuestion(){
+ if(!locked)return;
+ round++;
+ if(round%5===0)level++;
+ newQuestion();
+}
+
+// MIND HACK MATRIX BACKGROUND
+(function(){
+ const canvas=document.getElementById('matrix');
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d');
+ let columns=0,drops=[];
+ function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  columns=Math.floor(canvas.width/18);
+  drops=Array(columns).fill(1);
+ }
+ function draw(){
+  ctx.fillStyle='rgba(2,9,20,0.12)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.font='14px monospace';
+  for(let i=0;i<drops.length;i++){
+   const n=Math.random()>.5?'1':'0';
+   ctx.fillStyle=Math.random()>.85?'#8affb0':'#19d9a0';
+   ctx.fillText(n,i*18,drops[i]*17);
+   if(drops[i]*17>canvas.height&&Math.random()>.975)drops[i]=0;
+   drops[i]++;
+  }
+  requestAnimationFrame(draw);
+ }
+ resize();
+ window.addEventListener('resize',resize);
+ draw();
+})();
+</script>
+</body>
+</html>
