@@ -1519,29 +1519,53 @@ home.innerHTML=`
 `;
 document.body.appendChild(home);
 
+
 const homeButtons=document.getElementById('homeGameButtons');
-[...homeButtons.children].forEach((button,i)=>{
-  const colors=[
-    'linear-gradient(120deg,#087d39,#27c66a)',
-    'linear-gradient(120deg,#b95d70,#f39aa1)',
-    'linear-gradient(120deg,#c99b00,#f4d32d)',
-    'linear-gradient(120deg,#174b9c,#397ee5)',
-    'linear-gradient(120deg,#6321a0,#a64de0)'
-  ];
-  ['position','top','left','right','bottom','z-index'].forEach(k=>{
-    button.style.setProperty(k,k==='position'?'static':'auto','important');
-  });
-  button.style.setProperty('transform','none','important');
-  button.style.setProperty('width','100%','important');
-  button.style.setProperty('min-height','82px','important');
-  button.style.setProperty('margin','0','important');
-  button.style.setProperty('background',colors[i],'important');
+
+const allHomeButtons=[
+  logicLaunch,
+  focusLaunch,
+  mathLaunch,
+  mwLaunch,
+  document.getElementById('mwSpeedBtn'),
+  document.getElementById('mwPatternBtn')
+];
+
+allHomeButtons.forEach(button=>{
+  if(button) homeButtons.appendChild(button);
 });
 
-[logicLaunch,focusLaunch,mathLaunch,mwLaunch,document.getElementById('mwSpeedBtn')]
- .forEach(button=>{
-   if(button) homeButtons.appendChild(button);
- });
+const buttonColors=[
+  'linear-gradient(120deg,#087d39,#27c66a)',
+  'linear-gradient(120deg,#b95d70,#f39aa1)',
+  'linear-gradient(120deg,#c99b00,#f4d32d)',
+  'linear-gradient(120deg,#174b9c,#397ee5)',
+  'linear-gradient(120deg,#6321a0,#a64de0)',
+  'linear-gradient(120deg,#6321a0,#9333ea)'
+];
+
+[...homeButtons.children].forEach((button,i)=>{
+  ['position','top','left','right','bottom','z-index','inset'].forEach(k=>{
+    button.style.setProperty(k,k==='position'?'static':'auto','important');
+  });
+
+  button.style.setProperty('transform','none','important');
+  button.style.setProperty('width','100%','important');
+  button.style.setProperty('height','auto','important');
+  button.style.setProperty('min-height','82px','important');
+  button.style.setProperty('max-width','none','important');
+  button.style.setProperty('margin','0','important');
+  button.style.setProperty('padding','15px 12px','important');
+  button.style.setProperty('display','flex','important');
+  button.style.setProperty('align-items','center','important');
+  button.style.setProperty('justify-content','center','important');
+  button.style.setProperty('background',buttonColors[i],'important');
+  button.style.setProperty('border','3px solid #ffffff66','important');
+  button.style.setProperty('border-radius','24px','important');
+  button.style.setProperty('color','#ffffff','important');
+  button.style.setProperty('font-size','clamp(19px,5vw,27px)','important');
+  button.style.setProperty('font-weight','900','important');
+});
 
 const clock=new THREE.Clock();
 function animate(){
