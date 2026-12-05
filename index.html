@@ -20,34 +20,6 @@ body{margin:0;overflow:hidden;background:#050817;color:white;font-family:Arial;t
 #start h1{font-size:38px;color:#55dfff}
 #play{background:linear-gradient(90deg,#087cff,#8b43ff);color:white;border:0;border-radius:14px;padding:15px 40px;font-size:18px}
 </style>
-<style>
-
-/* MINDVERSE FABRIC / MATTRESS TEXTURE - VISUAL ONLY */
-
-body {
-  background-color: #101827 !important;
-  background-image:
-    radial-gradient(ellipse at 20% 25%, rgba(255,255,255,.10) 0 1px, transparent 2px),
-    radial-gradient(ellipse at 70% 65%, rgba(0,0,0,.20) 0 1px, transparent 3px),
-    repeating-linear-gradient(118deg, transparent 0 3px, rgba(255,255,255,.045) 4px, transparent 5px 8px),
-    repeating-linear-gradient(28deg, transparent 0 4px, rgba(0,0,0,.12) 5px, transparent 6px 10px),
-    radial-gradient(circle at 35% 30%, #26364a, #101827 78%) !important;
-  background-attachment: fixed !important;
-}
-
-#homeGameButtons button {
-  background-image:
-    radial-gradient(circle, rgba(255,255,255,.22) 0 1px, transparent 1.8px),
-    repeating-linear-gradient(125deg, transparent 0 3px, rgba(255,255,255,.13) 4px, transparent 5px 8px),
-    repeating-linear-gradient(35deg, transparent 0 4px, rgba(0,0,0,.14) 5px, transparent 6px 10px) !important;
-  background-blend-mode: soft-light, soft-light, multiply !important;
-  box-shadow:
-    inset 0 2px 5px rgba(255,255,255,.22),
-    inset 0 -5px 9px rgba(0,0,0,.25),
-    0 5px 15px rgba(0,0,0,.35) !important;
-}
-
-</style>
 </head>
 <body>
 <div id="game"></div>
@@ -1531,6 +1503,80 @@ homeStyle.textContent=`
 .home-buttons button:nth-child(4){background:linear-gradient(120deg,#174b9c,#397ee5)!important}
 .home-buttons button:nth-child(5){background:linear-gradient(120deg,#6321a0,#a64de0)!important}
 .home-buttons button:active{transform:scale(.97)!important}
+
+/* REAL FLUFFY FUR MATTRESS DESIGN */
+#homeMenu {
+  background-color: #eee9df !important;
+  background-image:
+    linear-gradient(rgba(255,252,245,.18),rgba(255,252,245,.18)),
+    url('assets/mindverse-fur-texture.webp') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: repeat !important;
+  color: #17233b !important;
+}
+
+#homeMenu:before {
+  display: none !important;
+}
+
+.home-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(145deg,#172b4d,#07152e) !important;
+  border: 4px solid #d8c9aa !important;
+  border-radius: 28px !important;
+  box-shadow: 0 8px 22px #33271955,
+              inset 0 2px 8px #ffffff55 !important;
+}
+
+.home-title {
+  color: #ffe18a !important;
+  text-shadow: 0 3px 0 #76551c, 0 6px 12px #000 !important;
+}
+
+.home-sub {
+  color: #fff4d8 !important;
+}
+
+.home-choose {
+  color: #17233b !important;
+  text-shadow: 0 2px 3px #ffffff !important;
+}
+
+.home-buttons button {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border: 5px solid #f8ead2 !important;
+  border-radius: 28px !important;
+  box-shadow:
+    inset 0 3px 7px #ffffff88,
+    inset 0 -5px 9px #0003,
+    0 7px 0 #0003,
+    0 10px 18px #33271944 !important;
+  text-shadow: 0 2px 4px #0009 !important;
+}
+
+.home-buttons button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 21px;
+  background-image: url('assets/mindverse-fur-texture.webp');
+  background-size: 260px auto;
+  background-position: center;
+  opacity: .34;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.home-buttons button:active {
+  transform: scale(.97) !important;
+}
+
 `;
 document.head.appendChild(homeStyle);
 
