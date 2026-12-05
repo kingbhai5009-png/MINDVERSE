@@ -1559,19 +1559,7 @@ homeStyle.textContent=`
   text-shadow: 0 2px 4px #0009 !important;
 }
 
-.home-buttons button::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: 21px;
-  background-image: url('assets/mindverse-fur-texture.webp');
-  background-size: 260px auto;
-  background-position: center;
-  opacity: .34;
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
+.home-buttons button::before{display:none!important;content:none!important;}
 
 .home-buttons button:active {
   transform: scale(.97) !important;
@@ -1590,6 +1578,44 @@ home.innerHTML=`
  <div class="home-choose">CHOOSE YOUR GAME</div>
  <div class="home-figure"></div>
  <section class="home-buttons" id="homeGameButtons"></section>
+
+/* MINDVERSE FINAL CUSHION BUTTON FIX */
+.home-buttons button::before{
+ display:none!important;
+ content:none!important;
+ background:none!important;
+}
+.home-buttons button{
+ opacity:1!important;
+ filter:none!important;
+ background-blend-mode:normal!important;
+ border:5px solid #fff0d5!important;
+ border-radius:30px!important;
+ min-height:88px!important;
+ box-shadow:
+ inset 0 4px 0 #ffffffaa,
+ inset 0 -7px 0 #0002,
+ 0 8px 0 #b7a88d,
+ 0 13px 20px #34291f55!important;
+ text-shadow:0 2px 4px #0009!important;
+}
+.home-buttons button:nth-child(1){
+ background:linear-gradient(145deg,#39d477,#087d39)!important;
+}
+.home-buttons button:nth-child(2){
+ background:linear-gradient(145deg,#ffb5c0,#c65378)!important;
+}
+.home-buttons button:nth-child(3){
+ background:linear-gradient(145deg,#ffe879,#c99b00)!important;
+}
+.home-buttons button:nth-child(4){
+ background:linear-gradient(145deg,#75b9ff,#174b9c)!important;
+}
+.home-buttons button:nth-child(5),
+.home-buttons button:nth-child(6){
+ background:linear-gradient(145deg,#c77bff,#6321a0)!important;
+}
+
 `;
 document.body.appendChild(home);
 
