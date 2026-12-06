@@ -1565,6 +1565,77 @@ homeStyle.textContent=`
   transform: scale(.97) !important;
 }
 
+
+
+/* MINDVERSE EXACT FUR CUSHION DESIGN */
+#homeMenu{
+ background-color:#eee9df!important;
+ background-image:url('assets/mindverse-fur-texture.webp')!important;
+ background-size:cover!important;
+ background-position:center!important;
+ background-repeat:repeat!important;
+ color:#17233b!important;
+}
+
+#homeMenu:before{display:none!important;}
+
+.home-head{
+ isolation:isolate!important;
+ overflow:hidden!important;
+ border:5px solid #17345e!important;
+ border-radius:30px!important;
+ background-color:#09264e!important;
+ background-image:
+ linear-gradient(rgba(3,25,64,.82),rgba(3,25,64,.82)),
+ url('assets/mindverse-fur-texture.webp')!important;
+ background-size:cover,220px auto!important;
+ background-blend-mode:multiply,screen!important;
+ box-shadow:0 8px 18px #0005,inset 0 0 0 2px #8ca9ce!important;
+}
+
+.home-title{
+ color:#ffcf24!important;
+ text-shadow:0 3px 0 #925000,0 5px 8px #000!important;
+}
+
+.home-title:before{content:"👑 ";}
+
+.home-sub{color:#fff!important;}
+
+.home-choose{
+ display:block!important;
+ padding:15px 10px!important;
+ border:4px solid #17345e!important;
+ border-radius:25px!important;
+ color:#fff!important;
+ background-color:#09264e!important;
+ background-image:
+ linear-gradient(rgba(3,25,64,.82),rgba(3,25,64,.82)),
+ url('assets/mindverse-fur-texture.webp')!important;
+ background-size:cover,200px auto!important;
+ background-blend-mode:multiply,screen!important;
+ text-shadow:0 3px 5px #000!important;
+}
+
+.home-buttons button{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ min-height:100px!important;
+ border:5px solid #f8ead2!important;
+ border-radius:35px!important;
+ color:#fff!important;
+ font-weight:900!important;
+ box-shadow:
+ inset 0 3px 5px #ffffff77,
+ inset 0 -5px 8px #0003,
+ 0 7px 0 #0005,
+ 0 12px 18px #0004!important;
+ text-shadow:0 2px 5px #000!important;
+}
+
+.home-buttons button:before{display:none!important;content:none!important;}
+
 `;
 document.head.appendChild(homeStyle);
 
@@ -1578,43 +1649,6 @@ home.innerHTML=`
  <div class="home-choose">CHOOSE YOUR GAME</div>
  <div class="home-figure"></div>
  <section class="home-buttons" id="homeGameButtons"></section>
-
-/* MINDVERSE FINAL CUSHION BUTTON FIX */
-.home-buttons button::before{
- display:none!important;
- content:none!important;
- background:none!important;
-}
-.home-buttons button{
- opacity:1!important;
- filter:none!important;
- background-blend-mode:normal!important;
- border:5px solid #fff0d5!important;
- border-radius:30px!important;
- min-height:88px!important;
- box-shadow:
- inset 0 4px 0 #ffffffaa,
- inset 0 -7px 0 #0002,
- 0 8px 0 #b7a88d,
- 0 13px 20px #34291f55!important;
- text-shadow:0 2px 4px #0009!important;
-}
-.home-buttons button:nth-child(1){
- background:linear-gradient(145deg,#39d477,#087d39)!important;
-}
-.home-buttons button:nth-child(2){
- background:linear-gradient(145deg,#ffb5c0,#c65378)!important;
-}
-.home-buttons button:nth-child(3){
- background:linear-gradient(145deg,#ffe879,#c99b00)!important;
-}
-.home-buttons button:nth-child(4){
- background:linear-gradient(145deg,#75b9ff,#174b9c)!important;
-}
-.home-buttons button:nth-child(5),
-.home-buttons button:nth-child(6){
- background:linear-gradient(145deg,#c77bff,#6321a0)!important;
-}
 
 `;
 document.body.appendChild(home);
@@ -1665,9 +1699,33 @@ const buttonColors=[
   button.style.setProperty('color','#ffffff','important');
   button.style.setProperty('font-size','clamp(19px,5vw,27px)','important');
   button.style.setProperty('font-weight','900','important');
+
+});
+
+// Apply tinted fur texture without changing game click handlers
+const furColors = [
+ 'rgba(0,190,55,.88)',
+ 'rgba(235,35,105,.88)',
+ 'rgba(245,180,0,.88)',
+ 'rgba(15,100,220,.88)',
+ 'rgba(125,0,220,.88)',
+ 'rgba(125,0,220,.88)'
+];
+
+[...homeButtons.children].forEach((button,i)=>{
+ const tint = furColors[i] || furColors[5];
+ button.style.setProperty(
+  'background-image',
+  `linear-gradient(${tint},${tint}),url("assets/mindverse-fur-texture.webp")`,
+  'important'
+ );
+ button.style.setProperty('background-size','cover,220px auto','important');
+ button.style.setProperty('background-position','center','important');
+ button.style.setProperty('background-blend-mode','multiply,screen','important');
 });
 
 const clock=new THREE.Clock();
+
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.04);
