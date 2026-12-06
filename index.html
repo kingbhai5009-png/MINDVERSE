@@ -1505,91 +1505,111 @@ homeStyle.textContent=`
 .home-buttons button:active{transform:scale(.97)!important}
 
 
-/* MINDVERSE CLEAN FUR CUSHION DESIGN */
-#homeMenu {
-  background-color: #f5f0e7 !important;
-  background-image: url('assets/mindverse-fur-texture.webp') !important;
-  background-size: 420px auto !important;
-  background-position: center !important;
-  background-repeat: repeat !important;
-  color: #17233b !important;
-}
 
-#homeMenu:before {
-  display: none !important;
+/* MINDVERSE REAL PLUSH TEXTURE DESIGN */
+#homeMenu {
+  background: #eee7dc url('assets/fur-ivory.webp') center top / 420px auto repeat !important;
+  color: #fff !important;
+  padding: 18px 14px 38px !important;
+  box-sizing: border-box !important;
 }
 
 .home-head {
   position: relative !important;
   isolation: isolate !important;
   overflow: hidden !important;
-  background-color: #08264e !important;
-  background-image: url('assets/mindverse-fur-texture.webp') !important;
-  background-size: 220px auto !important;
-  background-repeat: repeat !important;
-  background-blend-mode: multiply !important;
-  border: 5px solid #173e70 !important;
-  border-radius: 32px !important;
-  box-shadow: 0 9px 15px #0005,
-              inset 0 0 0 2px #8ca9ce !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 20px 12px !important;
+  background: #08264e url('assets/fur-navy2.webp') center / cover no-repeat !important;
+  border: 6px solid #789fc5 !important;
+  border-radius: 48px !important;
+  box-shadow: 0 8px 0 #071c38, 0 13px 22px #0005,
+              inset 0 0 0 3px #c2d9ef !important;
 }
 
 .home-title {
   color: #ffca24 !important;
-  text-shadow: 0 3px 0 #925000,
-               0 5px 8px #000 !important;
+  font-size: clamp(34px, 9vw, 58px) !important;
+  font-weight: 1000 !important;
+  letter-spacing: 1px !important;
+  text-shadow: 0 3px 0 #995000, 0 6px 8px #000 !important;
 }
 
 .home-title:before {
-  content: "👑 ";
+  content: "👑 " !important;
 }
 
 .home-sub {
-  color: #ffffff !important;
-  text-shadow: 0 2px 4px #000 !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 2px 5px #000 !important;
 }
 
 .home-choose {
   display: block !important;
-  padding: 15px 10px !important;
-  color: #ffffff !important;
-  background-color: #08264e !important;
-  background-image: url('assets/mindverse-fur-texture.webp') !important;
-  background-size: 220px auto !important;
-  background-repeat: repeat !important;
-  background-blend-mode: multiply !important;
-  border: 5px solid #173e70 !important;
-  border-radius: 30px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 17px 10px !important;
+  margin: 27px 0 25px !important;
+  color: #fff !important;
+  background: #08264e url('assets/fur-navy.webp') center / cover no-repeat !important;
+  border: 6px solid #789fc5 !important;
+  border-radius: 48px !important;
+  box-shadow: 0 7px 0 #071c38, 0 12px 18px #0005,
+              inset 0 0 0 3px #c2d9ef !important;
+  font-size: clamp(23px, 6.5vw, 36px) !important;
+  font-weight: 1000 !important;
+  text-align: center !important;
   text-shadow: 0 3px 5px #000 !important;
-  box-shadow: 0 7px 14px #0005,
-              inset 0 0 0 2px #8ca9ce !important;
+}
+
+.home-choose:before {
+  content: "⭐ " !important;
+}
+
+.home-choose:after {
+  content: " ⭐" !important;
+}
+
+.home-figure {
+  display: none !important;
+}
+
+.home-buttons {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 22px !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  margin: 0 auto !important;
 }
 
 .home-buttons button {
   position: relative !important;
   isolation: isolate !important;
   overflow: hidden !important;
-  min-height: 100px !important;
-  border: 5px solid #ffffff99 !important;
-  border-radius: 36px !important;
-  color: #ffffff !important;
-  font-weight: 900 !important;
-  text-shadow: 0 2px 5px #000 !important;
-  box-shadow: inset 0 3px 5px #ffffff77,
-              inset 0 -5px 8px #0003,
-              0 7px 0 #0005,
-              0 12px 18px #0004 !important;
-}
-
-.home-buttons button:before {
-  display: none !important;
-  content: none !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 112px !important;
+  padding: 18px 12px !important;
+  border: 6px solid #ffffffbb !important;
+  border-radius: 43px !important;
+  color: #fff !important;
+  font-size: clamp(19px, 5.2vw, 29px) !important;
+  font-weight: 1000 !important;
+  letter-spacing: .2px !important;
+  text-shadow: 0 3px 5px #0009 !important;
+  box-shadow: inset 0 5px 7px #ffffff70,
+              inset 0 -7px 10px #0003,
+              0 8px 0 #0005,
+              0 13px 20px #0004 !important;
+  cursor: pointer !important;
 }
 
 .home-buttons button:active {
-  transform: scale(.97) !important;
+  transform: scale(.975) !important;
 }
-
 `;
 document.head.appendChild(homeStyle);
 
@@ -1657,40 +1677,34 @@ const buttonColors=[
 });
 
 
-// Apply one fur texture layer to each cushion; keep existing click handlers
-const furColors = [
-  '#087d39',
-  '#d92d70',
-  '#e5ad00',
-  '#1765c5',
-  '#7824bd',
-  '#7824bd'
+
+// Individual real-fur textures for all six existing game buttons.
+const plushFiles = [
+  'assets/fur-green.webp',
+  'assets/fur-pink.webp',
+  'assets/fur-yellow.webp',
+  'assets/fur-blue.webp',
+  'assets/fur-purple.webp',
+  'assets/fur-purple.webp'
 ];
 
-const furBorders = [
-  '#8be3a2',
-  '#ffabc8',
-  '#ffe27a',
-  '#9bcaff',
-  '#d8a0ff',
-  '#d8a0ff'
+const plushBorders = [
+  '#8be3a2', '#ffabc8', '#ffe27a',
+  '#9bcaff', '#d8a0ff', '#d8a0ff'
 ];
 
 [...homeButtons.children].forEach((button, i) => {
-  const color = furColors[i] || furColors[5];
-  const border = furBorders[i] || furBorders[5];
-
-  button.style.setProperty('background-color', color, 'important');
   button.style.setProperty(
     'background-image',
-    'url("assets/mindverse-fur-texture.webp")',
+    `url("${plushFiles[i] || plushFiles[5]}")`,
     'important'
   );
-  button.style.setProperty('background-size', '220px auto', 'important');
+  button.style.setProperty('background-size', 'cover', 'important');
   button.style.setProperty('background-position', 'center', 'important');
-  button.style.setProperty('background-repeat', 'repeat', 'important');
-  button.style.setProperty('background-blend-mode', 'multiply', 'important');
-  button.style.setProperty('border-color', border, 'important');
+  button.style.setProperty('background-repeat', 'no-repeat', 'important');
+  button.style.setProperty('background-color', 'transparent', 'important');
+  button.style.setProperty('background-blend-mode', 'normal', 'important');
+  button.style.setProperty('border-color', plushBorders[i] || plushBorders[5], 'important');
 });
 
 const clock=new THREE.Clock();
