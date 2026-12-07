@@ -1758,5 +1758,139 @@ window.addEventListener('resize',()=>{
  renderer.setSize(innerWidth,innerHeight);
 });
 </script>
+
+<style>
+
+/* MINDVERSE_ARCADE_THEMES_V1 */
+
+/* LOGIC MASTER — BLUE CYAN */
+#logicBox{
+  background:radial-gradient(ellipse at 50% 0%,#155e9b 0%,#101b48 48%,#050b20 100%)!important;
+  color:#f0fbff!important;
+}
+#logicBox h1{color:#67e8f9!important;text-shadow:0 0 18px #06b6d4}
+#logicQuestion{color:#fff!important;text-shadow:0 0 12px #38bdf8}
+#logicOptions button,#logicNext{
+  background:linear-gradient(135deg,#0284c7,#155eaa)!important;
+  color:white!important;border:1px solid #67e8f9!important;
+  border-radius:16px!important;min-height:54px;
+  box-shadow:0 5px 16px #0284c755;
+}
+#logicClose{background:#172554!important;border:1px solid #67e8f9!important;color:white!important}
+
+/* FOCUS MASTER — PURPLE BLUE */
+#focusBox{
+  background:radial-gradient(ellipse at 50% 0%,#54258b 0%,#20205c 48%,#080b25 100%)!important;
+  color:#f5f0ff!important;
+}
+#focusBox h1{color:#d8b4fe!important;text-shadow:0 0 18px #a855f7}
+#focusGrid button{
+  background:linear-gradient(145deg,#6d28d9,#3730a3)!important;
+  color:white!important;border:1px solid #c4b5fd!important;
+  border-radius:15px!important;min-height:48px;
+  box-shadow:0 5px 15px #7c3aed55;
+}
+#focusClose{background:#312e81!important;color:white!important;border:1px solid #c4b5fd!important}
+
+/* MATH MASTER — GOLD ORANGE */
+#mathBox{
+  background:radial-gradient(ellipse at 50% 0%,#9a4d0b 0%,#542b16 45%,#1c1020 100%)!important;
+  color:#fff9e9!important;
+}
+#mathBox h1{color:#fcd34d!important;text-shadow:0 0 18px #f59e0b}
+#mathOptions button{
+  background:linear-gradient(135deg,#ea580c,#a16207)!important;
+  color:white!important;border:1px solid #fcd34d!important;
+  border-radius:16px!important;min-height:55px;
+  box-shadow:0 5px 16px #f59e0b55;
+}
+#mathClose{background:#78350f!important;color:white!important;border:1px solid #fcd34d!important}
+
+/* MEMORY WORLD — ELECTRIC BLUE */
+#mwBox{
+  background:radial-gradient(ellipse at 50% 0%,#075985 0%,#123c82 48%,#07132e 100%)!important;
+  color:#effaff!important;
+}
+#mwBox h1{color:#67e8f9!important;text-shadow:0 0 18px #0ea5e9}
+#mwGrid button{
+  background:linear-gradient(145deg,#0369a1,#1d4ed8)!important;
+  color:white!important;border:1px solid #7dd3fc!important;
+  border-radius:16px!important;min-height:52px;
+  box-shadow:0 5px 15px #0ea5e955;
+}
+#mwClose{background:#164e83!important;color:white!important;border:1px solid #7dd3fc!important}
+
+/* BRAIN CHALLENGE — CYAN BLUE */
+#memoryBox{
+  background:radial-gradient(ellipse at 50% 0%,#164e83 0%,#102c60 48%,#061329 100%)!important;
+  color:#effaff!important;
+}
+#memoryBox h2{color:#67e8f9!important;text-shadow:0 0 16px #06b6d4}
+#memoryPads button,#memoryNext{
+  background:linear-gradient(145deg,#0284c7,#1d4ed8)!important;
+  color:white!important;border:1px solid #7dd3fc!important;
+  border-radius:17px!important;box-shadow:0 5px 15px #0ea5e955;
+}
+
+/* PATTERN MASTER — PURPLE GREEN */
+#mwPatternBox{
+  background:radial-gradient(ellipse at 50% 0%,#4c1d95 0%,#172554 55%,#071b20 100%)!important;
+}
+#mwPatternCard{
+  background:linear-gradient(145deg,#312e81,#123b43)!important;
+  border:2px solid #a78bfa!important;
+  border-radius:24px!important;
+  box-shadow:0 0 28px #8b5cf677!important;
+  color:#f5f3ff!important;
+}
+#mwPatternCard h2{color:#c4b5fd!important;text-shadow:0 0 14px #8b5cf6}
+#mwpQuestion{color:#ecfccb!important}
+.mwpOpt{
+  background:linear-gradient(135deg,#6d28d9,#047857)!important;
+  color:white!important;border:1px solid #a7f3d0!important;
+  border-radius:15px!important;min-height:50px;
+}
+
+/* SPEED MASTER — NEON PURPLE */
+#mwSpeedBox{
+  background:radial-gradient(ellipse at 50% 0%,#581c87 0%,#25104d 52%,#08051c 100%)!important;
+}
+#mwSpeedCard{
+  background:linear-gradient(145deg,#3b0764,#1e1b4b)!important;
+  border:2px solid #d8b4fe!important;
+  border-radius:24px!important;
+  box-shadow:0 0 30px #a855f777!important;
+  color:#faf5ff!important;
+}
+#mwSpeedCard h2{color:#e9d5ff!important;text-shadow:0 0 14px #c084fc}
+#mwsQuestion{color:#f5d0fe!important}
+#mwsTimer{color:#fde68a!important}
+.mwsOpt{
+  background:linear-gradient(135deg,#7e22ce,#4338ca)!important;
+  color:white!important;border:1px solid #d8b4fe!important;
+  border-radius:15px!important;min-height:50px;
+}
+
+/* COMMON ARCADE FINISH */
+#logicBox button,#focusBox button,#mathBox button,
+#mwBox button,#memoryBox button,#mwPatternBox button,#mwSpeedBox button{
+  font-weight:bold!important;
+  transition:filter .15s ease,transform .15s ease;
+}
+#logicBox button:active,#focusBox button:active,
+#mathBox button:active,#mwBox button:active,
+#memoryBox button:active,#mwPatternBox button:active,
+#mwSpeedBox button:active{
+  filter:brightness(1.25);
+  transform:scale(.97);
+}
+#logicLevel,#focusBox p,#mathBox p,#mwBox p,
+#memoryInfo,#memoryLevel,#memoryStatus,
+#mwpLevel,#mwpScore,#mwpFeedback,
+#mwsLevel,#mwsScore,#mwsFeedback{
+  color:#e0f2fe;
+}
+
+</style>
 </body>
 </html>
